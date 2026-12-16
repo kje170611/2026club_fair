@@ -127,7 +127,8 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
     <a class="m2" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>지도</b><span>건물·층별 위치</span></div></a>
     <a class="m3" href="#contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v4.5H5zM12 4h3.5v4.5H12zM8.5 8.5H12V13H8.5zM15.5 8.5H19V13h-3.5z" fill="currentColor" stroke-width="0"/></svg><div><b>경진대회</b><span id="h3s">전공 기능경진대회</span></div></a>
     <a class="m5" href="#major"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.2L7.5 21l4.5-2.4 4.5 2.4-1.5-6.8"/><path d="M12 6.3l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke-width="0"/></svg><div><b>주요 행사</b><span id="h5s">놓치면 아쉬운 행사</span></div></a>
-    <a class="m4 wide" href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/><path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1"/></svg><div><b>찜·일정</b><span id="h4s">내 찜과 하루 일정</span></div></a>
+    <a class="m4" href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/><path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1"/></svg><div><b>찜·일정</b><span id="h4s">내 찜과 하루 일정</span></div></a>
+    <a class="m6" href="#photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg><div><b>사진 모아보기</b><span id="h6s">학생들이 찍은 사진</span></div></a>
   </nav>
   <p class="homenote">관람하고 싶은 동아리는 별을 눌러 찜해 두세요.</p>
 </section>
@@ -202,6 +203,14 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .favh{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
 .favh h3{font-size:18px;color:var(--teal)}
 </style>
+<section class="view" id="v-photos" aria-label="사진 모아보기">
+  <h2 style="font-size:26px">학생들이 찍은 사진</h2>
+  <p class="muted" id="pcount" style="margin:4px 0 12px;font-size:15px"></p>
+  <div class="ptools"><select id="pclub" aria-label="동아리 고르기"><option value="">모든 동아리</option></select><button class="btn" id="pshare">링크 복사</button></div>
+  <button class="btn fill" id="pzip" style="width:100%;margin-top:10px">사진 내려받기</button>
+  <p class="upmsg" id="pmsg" role="status"></p>
+  <div class="pgrid" id="pgrid"></div>
+</section>
 <section class="view" id="v-schedule" aria-label="찜과 일정">
   <h2 style="font-size:26px">내가 찜한 동아리</h2>
   <p class="muted" style="font-size:14px;margin:4px 0 0">교시별로 가까운 건물·층 순서로 정리했어요. 찜 목록은 이 휴대폰에만 저장돼요.</p>
@@ -298,7 +307,7 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
   </div>
   <div class="wrap" id="dbody" style="padding-bottom:40px"></div>
 </div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img alt="학생이 올린 동아리 사진"><button aria-label="닫기">×</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><figure><img alt="학생이 올린 동아리 사진"><figcaption id="lbcap"></figcaption></figure><button aria-label="닫기">×</button></div>
 
 <style>
 /* ===== 깔끔한 자동차 테마 ===== */
@@ -371,7 +380,7 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .snd-top{position:absolute;right:max(12px,calc(50% - 348px));top:calc(14px + env(safe-area-inset-top));z-index:2}
 .sub small{margin-right:2px}
 .menu a{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
-.menu a:nth-child(1){animation-delay:.5s}.menu a:nth-child(2){animation-delay:.58s}.menu a:nth-child(3){animation-delay:.66s}.menu a:nth-child(4){animation-delay:.74s}.menu a:nth-child(5){animation-delay:.82s}
+.menu a:nth-child(1){animation-delay:.5s}.menu a:nth-child(2){animation-delay:.58s}.menu a:nth-child(3){animation-delay:.66s}.menu a:nth-child(4){animation-delay:.74s}.menu a:nth-child(5){animation-delay:.82s}.menu a:nth-child(6){animation-delay:.9s}
 .hs{animation:up .5s ease-out .42s both}
 .menu a::before{content:"";position:absolute;inset:-10% auto -10% 0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-110%) skewX(-20deg);pointer-events:none;z-index:2}
 .menu .m3::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
@@ -448,6 +457,21 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .upmsg{font-size:15px;font-weight:700;color:light-dark(#05637d,#7fd0d6);margin:8px 0 0;min-height:1em}
 .upmsg:empty{display:none}
 .upnote{font-size:13px;margin:8px 0 0}
+</style>
+<style>
+/* 사진 모아보기 */
+.menu .m6{background:#4a5a74}
+.ptools{display:flex;gap:8px}
+.ptools select{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+@media(min-width:600px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pgrid button{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--soft)}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.pgrid span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:13px;font-weight:700;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+.lb figcaption{color:#fff;font-size:16px;font-weight:700;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lb figcaption button{position:static;width:auto;height:44px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;background:#fff;color:#0d1b33}
+.allph{display:inline-block;margin-top:10px;font-size:15px;font-weight:700;color:light-dark(#05637d,#7fd0d6)}
 </style>
 <script>
 {
@@ -649,7 +673,7 @@ function openDetail(i){
   <div class="dmap">${mini(r)}<p class="where muted">${r.x!=null?"층별안내도에서 주황색 동그라미가 활동 장소예요.":"본교 안내도에서 주황색 동그라미가 건물 위치예요."+(r.f?` 건물 ${esc(r.f)}로 가세요.`:"")}</p>${r.x!=null?`<button class="btn" id="dplan">층별안내도 크게 보기</button>`:""}</div>
   ${c.desc?`<div class="dsec"><h3>무엇을 하나요</h3><p>${esc(c.desc)}</p></div>`:""}
   ${c.teacher?`<p class="teacher muted">담당 교사 ${esc(c.teacher)}</p>`:""}
-  <div class="dsec"><h3>학생들이 찍은 사진</h3><div id="dph">${photosHtml(c)}</div></div>`;
+  <div class="dsec"><h3>학생들이 찍은 사진</h3><div id="dph">${photosHtml(c)}</div><a class="allph" href="#photos">모든 동아리 사진 모아보기 →</a></div>`;
   const ds=$("#dsheet");ds.classList.add("on");ds.scrollTop=0;document.body.style.overflow="hidden";
   const dp=$("#dplan");if(dp)dp.onclick=()=>openPlan(r.key);
   if((useSB()||CONFIG.photoCsv)&&Date.now()-PHOTO_AT>(useSB()?20000:60000))loadPhotos().then(()=>{if(CUR===i){const d=$("#dph");if(d)d.innerHTML=photosHtml(c)}});
@@ -662,8 +686,35 @@ function openPlace(k,list){
 function closeDetail(){$("#dsheet").classList.remove("on");$("#dstar").style.visibility="";CUR=-1;if(!$("#fsheet").classList.contains("on"))document.body.style.overflow=""}
 $("#dclose").onclick=()=>{if(location.hash.startsWith("#club-")){if(OPENED)history.back();else location.hash=LAST}else closeDetail()};
 $("#dstar").onclick=()=>{if(CUR>=0){const st=$("#dsheet").scrollTop;toggleFav(CLUBS[CUR].name);openDetail(CUR);$("#dsheet").scrollTop=st}};
-$("#dbody").addEventListener("click",e=>{const b=e.target.closest("[data-img]");if(b){const lb=$("#lb");lb.querySelector("img").src=b.dataset.img;lb.classList.add("on");location.hash="photo"}});
-$("#lb").onclick=e=>{if(e.target.tagName==="IMG")return;if(location.hash==="#photo"&&OPENED)history.back();else $("#lb").classList.remove("on")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-img]");if(!b)return;e.stopPropagation();const lb=$("#lb"),club=b.dataset.club||(CUR>=0?CLUBS[CUR].name:"");lb.querySelector("img").src=b.dataset.img;
+  const ci=CLUBS.findIndex(c=>c.name===club);$("#lbcap").innerHTML=club?esc(club)+(ci>=0&&!$("#dsheet").classList.contains("on")?`<button data-i="${ci}">이 동아리 보기</button>`:""):"";lb.classList.add("on");location.hash="photo"},true);
+$("#lb").onclick=e=>{if(e.target.tagName==="IMG")return;if(e.target.closest("[data-i]")){$("#lb").classList.remove("on");return}if(location.hash==="#photo"&&OPENED)history.back();else $("#lb").classList.remove("on")};
+
+/* 사진 모아보기 */
+function renderPhotos(){
+  const sel=$("#pclub"),cur=sel.value,cnt={};PLIST.forEach(p=>cnt[p.club]=(cnt[p.club]||0)+1);
+  const names=Object.keys(cnt).sort((a,b)=>a.localeCompare(b,"ko"));
+  sel.innerHTML=`<option value="">모든 동아리 (${PLIST.length})</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)} (${cnt[n]})</option>`).join("");sel.value=names.includes(cur)?cur:"";
+  const list=PLIST.filter(p=>!sel.value||p.club===sel.value);
+  $("#h6s").textContent=PLIST.length?`사진 ${PLIST.length}장`:"학생들이 찍은 사진";
+  $("#pcount").textContent=!(useSB()||CONFIG.photoCsv)?"학교 주소에 올리고 사진 기능을 연결하면 여기에 모여요.":PLIST.length?`${names.length}개 동아리 · ${PLIST.length}장 · 최신순`:"아직 올라온 사진이 없어요.";
+  const z=$("#pzip");z.hidden=!useSB()||!list.length;z.textContent=sel.value?`이 동아리 사진 내려받기 (${list.length}장)`:`전체 사진 내려받기 (${list.length}장)`;
+  $("#pgrid").innerHTML=list.map(p=>`<button data-img="${esc(p.url)}" data-club="${esc(p.club)}"><img src="${esc(thumbOf(p.url))}" alt="${esc(p.club)} 사진" loading="lazy"><span>${esc(p.club)}</span></button>`).join("");
+}
+$("#pclub").addEventListener("change",()=>{SFX.tick();renderPhotos()});
+$("#pshare").addEventListener("click",async()=>{const u=location.href.split("#")[0]+"#photos";try{await navigator.clipboard.writeText(u);$("#pmsg").textContent="링크를 복사했어요. 선생님들께 보내 주세요."}catch(e){$("#pmsg").textContent="이 주소를 복사해 보내 주세요: "+u}});
+function loadJSZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+$("#pzip").addEventListener("click",async()=>{
+  const z=$("#pzip"),msg=$("#pmsg"),sel=$("#pclub").value,list=PLIST.filter(p=>!sel||p.club===sel);if(!list.length||z.disabled)return;
+  z.disabled=true;msg.textContent="준비하는 중…";
+  try{await loadJSZip();const zip=new JSZip(),num={};let done=0,fail=0;const safe=t=>String(t).replace(/[\\/:*?"<>|]/g,"_").trim()||"기타";
+    const q=list.slice();async function worker(){while(q.length){const p=q.shift();try{const r=await fetch(p.url);if(!r.ok)throw 0;const b=await r.blob();const n=safe(p.club);num[n]=(num[n]||0)+1;zip.file(`${n}/${n}_${String(num[n]).padStart(2,"0")}.jpg`,b)}catch(e){fail++}done++;msg.textContent=`내려받는 중 ${done}/${list.length}…`}}
+    await Promise.all([worker(),worker(),worker(),worker()]);msg.textContent="압축하는 중…";
+    const blob=await zip.generateAsync({type:"blob"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(sel?safe(sel):"동아리발표회_사진")+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    msg.textContent=`${list.length-fail}장을 zip 파일로 받았어요.`+(fail?` (${fail}장은 받지 못했어요)`:"");SFX.ping()}
+  catch(e){msg.textContent="내려받지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요."}
+  z.disabled=false;
+});
 
 /* 주요 행사 */
 function renderMajor(){
@@ -689,12 +740,12 @@ function renderAll(){
   const n=k=>CLUBS.filter(c=>c.type.includes(k)).length;
   $("#stat").textContent=`${CLUBS.length}개 동아리 · 체험 ${n("체험")} · 전시 ${n("전시")} · 대회 ${n("대회")}`;
   $("#h1s").textContent=`${CLUBS.length}개 동아리 찾아보기`;$("#h3s").textContent=`대회 ${n("대회")}개`;$("#h5s").textContent=`체험·전시 ${CLUBS.filter(c=>c.major&&!c.type.includes("대회")).length}개`;$("#h4s").textContent=FAV.size?`찜한 동아리 ${CLUBS.filter(c=>FAV.has(c.name)).length}곳`:"내 찜과 하루 일정";
-  renderList();renderMap();renderMajor();renderSchedule();
+  renderList();renderMap();renderMajor();renderSchedule();renderPhotos();
   if(CUR>=0&&$("#dsheet").classList.contains("on"))$("#dstar").setAttribute("aria-pressed",FAV.has(CLUBS[CUR].name));
 }
 
 /* 화면 이동 */
-const TABS=["home","clubs","map","contest","major","schedule"];const TNAME={clubs:"동아리 목록",map:"학교 지도",contest:"경진대회",major:"주요 행사",schedule:"찜·일정"};let LAST="home",PREV="";
+const TABS=["home","clubs","map","contest","major","schedule","photos"];const TNAME={clubs:"동아리 목록",map:"학교 지도",contest:"경진대회",major:"주요 행사",schedule:"찜·일정",photos:"사진 모아보기"};let LAST="home",PREV="";
 function route(){
   const h=location.hash.slice(1);if(h!=="photo")$("#lb").classList.remove("on");
   if(h==="photo")return;
@@ -726,17 +777,18 @@ async function loadSheet(){
     const d=new Date();$("#sync").textContent=`최신 목록 · ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")} 기준`;
   }catch(e){$("#sync").textContent="인터넷 연결이 불안정해 저장된 목록을 보여 주고 있어요."}
 }
+let PLIST=[];
 async function loadPhotos(force){
   if(useSB()){PHOTO_AT=Date.now();const s=SB();
-    try{const r=await fetch(`${s.u}/rest/v1/photos?select=club,path&order=created_at.desc&limit=2500`,{headers:sbH(),cache:"no-store"});if(!r.ok)throw new Error(r.status);
-      const rows=await r.json(),P={};rows.forEach(x=>{if(typeof x.path!=="string"||!x.path.startsWith("clubs/"))return;const k=norm(x.club);(P[k]=P[k]||[]).push(`${s.u}/storage/v1/object/public/photos/${x.path.split("/").map(encodeURIComponent).join("/")}`)});
-      PHOTOS=P;SBOK=true;return}
+    try{const r=await fetch(`${s.u}/rest/v1/photos?select=club,path,created_at&order=created_at.desc&limit=2500`,{headers:sbH(),cache:"no-store"});if(!r.ok)throw new Error(r.status);
+      const rows=await r.json(),P={},L=[];rows.forEach(x=>{if(typeof x.path!=="string"||!x.path.startsWith("clubs/"))return;const k=norm(x.club),u=`${s.u}/storage/v1/object/public/photos/${x.path.split("/").map(encodeURIComponent).join("/")}`;(P[k]=P[k]||[]).push(u);L.push({club:String(x.club||""),url:u,t:x.created_at||""})});
+      PHOTOS=P;PLIST=L;SBOK=true;renderPhotos();return}
     catch(e){if(SBOK===null){SBOK=false;if(CUR>=0){const d=$("#dph");if(d)d.innerHTML=photosHtml(CLUBS[CUR])}}else return}}
   if(!CONFIG.photoCsv)return;PHOTO_AT=Date.now();
   try{const rows=parseCSV(await(await fetch(CONFIG.photoCsv,{cache:"no-store"})).text());const h=rows[0];
     const ci=h.findIndex(x=>x.includes("동아리")),pi=h.findIndex(x=>x.includes("사진")),hi=h.findIndex(x=>x.includes("숨김"));const P={};
-    rows.slice(1).forEach(r=>{if(hi>=0&&(r[hi]||"").trim())return;const k=norm(r[ci]);(r[pi]||"").split(/[,\s]+/).forEach(u=>{const id=(u.match(/[?&]id=([\w-]+)/)||u.match(/\/d\/([\w-]+)/)||[])[1];if(id)(P[k]=P[k]||[]).unshift("https://drive.google.com/thumbnail?id="+id+"&sz=w1600")})});
-    PHOTOS=P}catch(e){}
+    const L=[];rows.slice(1).forEach(r=>{if(hi>=0&&(r[hi]||"").trim())return;const k=norm(r[ci]);(r[pi]||"").split(/[,\s]+/).forEach(u=>{const id=(u.match(/[?&]id=([\w-]+)/)||u.match(/\/d\/([\w-]+)/)||[])[1];if(id){const url="https://drive.google.com/thumbnail?id="+id+"&sz=w1600";(P[k]=P[k]||[]).unshift(url);L.unshift({club:r[ci]||"",url,t:r[0]||""})}})});
+    PHOTOS=P;PLIST=L;renderPhotos()}catch(e){}
 }
 
 /* 효과음 (Web Audio로 직접 합성: 파일 없음) */
