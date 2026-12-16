@@ -7,7 +7,7 @@
 <meta name="claude:search" content="학교 동아리발표회 날 휴대폰으로 보는 안내 웹앱입니다. 동아리를 유형과 교시로 찾아보고, 학교 안내도와 층별 평면도에서 위치를 확인하며, 주요 대회와 체험 설명, 하루 일정, 찜한 동아리, 학생이 올린 사진을 볼 수 있습니다. 학교 파란색을 바탕으로 한 모바일 앱 화면과 아래쪽 탭으로 구성됩니다.">
 <meta name="theme-color" content="#123f7d">
 <link rel="icon" href="emblem.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1322);--ink:light-dark(#0f1a2b,#e8edf6);--mut:light-dark(#5b6678,#9ba8bd);--line:light-dark(#e3e8ef,#223050);--soft:light-dark(#f1f5fa,#141f35);--card:light-dark(#fff,#111b2f);--blue:#123f7d;--teal:#0b8fb3;--acc:#ff5a2e;--t-체험:#0b8fb3;--t-전시:#5b6fb4;--t-대회:#e8462a;--t-발표:#c98400;--t-판매:#2e9a58}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -43,9 +43,24 @@ button{cursor:pointer}
       <img src="emblem.png" alt="경기자동차과학고등학교 마크">
       <div><small>경기자동차과학고등학교</small><h1>동아리발표회</h1></div>
     </div>
-    <p class="when"><span><b>12월 18일(금)</b> 2~3교시</span><span>10:00 – 11:50</span><span id="stat"></span></p>
+    <dl class="dash">
+      <div><dt>날짜</dt><dd>12.18 <small>금</small></dd></div>
+      <div><dt>발표회</dt><dd>2~3<small>교시</small></dd></div>
+      <div><dt>시간</dt><dd>10:00<small>–11:50</small></dd></div>
+    </dl>
+    <p class="statline" id="stat"></p>
     <p class="sync" id="sync"></p>
   </div>
+  <button class="snd snd-top" aria-pressed="true" aria-label="효과음 켜기/끄기"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <div class="lane"><button class="carbtn" id="carbtn" aria-label="자동차 시동 걸기"><svg class="car" viewBox="0 0 400 150" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="rgba(255,255,255,.35)" stroke-width="2.5"><path d="M-10 84H40M6 100H48M-4 116H34"/></g>
+      <path d="M60 116H84A28 28 0 0 1 140 116H272A28 28 0 0 1 328 116H372Q384 116 384 106V98Q384 80 358 74L322 66Q290 33 248 31L198 32Q160 35 134 66L84 74Q58 79 56 98V108Q56 116 60 116Z" stroke="#fff" stroke-width="3"/>
+      <path d="M146 66Q168 43 199 41L224 40V66ZM234 40L247 40Q276 42 300 66H234Z" stroke="#7fd0d6" stroke-width="2.5"/>
+      <path d="M62 94H382" stroke="#0b8fb3" stroke-width="3"/><path d="M62 101H382" stroke="#7fd0d6" stroke-width="2"/>
+      <path d="M366 84H380" stroke="#ffe08a" stroke-width="4"/><path d="M58 86V92" stroke="#ff5a2e" stroke-width="4"/>
+      <g class="wh"><circle cx="112" cy="116" r="21" stroke="#fff" stroke-width="3"/><circle cx="112" cy="116" r="8" stroke="#7fd0d6" stroke-width="2"/><path d="M112 97v11M112 124v11M93 116h11M120 116h11" stroke="#7fd0d6" stroke-width="2"/></g>
+      <g class="wh"><circle cx="300" cy="116" r="21" stroke="#fff" stroke-width="3"/><circle cx="300" cy="116" r="8" stroke="#7fd0d6" stroke-width="2"/><path d="M300 97v11M300 124v11M281 116h11M308 116h11" stroke="#7fd0d6" stroke-width="2"/></g>
+    </svg></button></div>
 </header>
 
 <style>
@@ -75,7 +90,7 @@ button{cursor:pointer}
 .empty{padding:32px 8px;text-align:center;color:var(--mut)}
 </style>
 <style>
-.sub{position:sticky;top:0;z-index:15;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.sub{position:sticky;top:0;z-index:15;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top)}
 .sub .wrap{display:flex;align-items:center;gap:8px;height:58px}
 .sub a{width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:10px;margin-left:-8px}
 .sub a svg{width:24px;height:24px}
@@ -99,30 +114,31 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .menu .m1{background:var(--blue)}.menu .m2{background:var(--teal)}.menu .m3{background:var(--t-대회)}.menu .m5{background:#5b6fb4}.menu .m4{background:#1d2a40}
 .homenote{font-size:14px;color:var(--mut);text-align:center;margin:0 0 20px}
 </style>
-<div class="sub"><div class="wrap"><a href="#home" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></a><img src="emblem.png" alt=""><h2 id="subt">동아리 목록</h2><small>12.18 동아리발표회</small></div></div>
+<div class="sub"><div class="wrap"><a href="#home" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></a><img src="emblem.png" alt=""><h2 id="subt">동아리 목록</h2><button class="snd" aria-pressed="true" aria-label="효과음 켜기/끄기"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></div>
 <main class="wrap">
 <section class="view" id="v-home" aria-label="처음 화면">
+  <a class="nowbar" id="nowbar" href="#map" hidden></a>
   <form class="hs" id="hs" role="search">
-    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" enterkeyhint="search" placeholder="동아리, 주제, 장소 검색" autocomplete="off" aria-label="동아리 검색"></div>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" enterkeyhint="search" placeholder="동아리·체험·장소 검색" autocomplete="off" aria-label="동아리 검색"></div>
     <button type="submit">검색</button>
   </form>
   <nav class="menu" aria-label="메뉴">
-    <a class="m1" href="#clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><div><b>동아리</b><span id="h1s">동아리 찾아보기</span></div></a>
+    <a class="m1" href="#clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M3.4 11h6M14.6 11h6M12 14.6v6.3"/></svg><div><b>동아리</b><span id="h1s">동아리 찾아보기</span></div></a>
     <a class="m2" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>지도</b><span>건물·층별 위치</span></div></a>
-    <a class="m3" href="#contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/></svg><div><b>경진대회</b><span id="h3s">전공 기능경진대회</span></div></a>
-    <a class="m5" href="#major"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><div><b>주요 행사</b><span id="h5s">놓치면 아쉬운 행사</span></div></a>
-    <a class="m4 wide" href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>일정·찜</b><span id="h4s">하루 일정과 내 찜</span></div></a>
+    <a class="m3" href="#contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v4.5H5zM12 4h3.5v4.5H12zM8.5 8.5H12V13H8.5zM15.5 8.5H19V13h-3.5z" fill="currentColor" stroke-width="0"/></svg><div><b>경진대회</b><span id="h3s">전공 기능경진대회</span></div></a>
+    <a class="m5" href="#major"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.2L7.5 21l4.5-2.4 4.5 2.4-1.5-6.8"/><path d="M12 6.3l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke-width="0"/></svg><div><b>주요 행사</b><span id="h5s">놓치면 아쉬운 행사</span></div></a>
+    <a class="m4 wide" href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/><path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1"/></svg><div><b>찜·일정</b><span id="h4s">내 찜과 하루 일정</span></div></a>
   </nav>
   <p class="homenote">관람하고 싶은 동아리는 별을 눌러 찜해 두세요.</p>
 </section>
 <section class="view" id="v-clubs" aria-label="동아리">
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="동아리, 주제, 장소 검색" autocomplete="off" aria-label="검색">
+    <input id="q" type="search" placeholder="동아리·체험·장소 검색 (예: 신관 2층)" autocomplete="off" aria-label="검색">
   </div>
   <div class="chips" id="fType" role="group" aria-label="유형"></div>
   <div class="chips" id="fPer" role="group" aria-label="교시"></div>
-  <p class="count muted" id="count"></p>
+  <div class="lhead"><p class="count muted" id="count"></p><div class="seg" id="sortSeg" role="group" aria-label="정렬"><button data-s="name" aria-pressed="true">이름순</button><button data-s="place" aria-pressed="false">장소순</button></div></div>
   <ul class="list" id="list"></ul>
 </section>
 
@@ -141,7 +157,7 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{border-color:#5d95dc;color:#8fb9ef}}
 .btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
 .floor{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.floor>b{flex:none;width:44px;font-size:15px;color:var(--teal);padding-top:2px}
+.floor>b{flex:none;min-width:44px;white-space:nowrap;font-size:15px;color:var(--teal);padding-top:2px}
 .floor ul{list-style:none;margin:0;padding:0;flex:1}
 .floor li button{background:none;border:0;padding:4px 0;text-align:left;width:100%;min-height:40px}
 .floor li span{display:block;font-size:13px;color:var(--mut)}
@@ -186,21 +202,21 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .favh{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
 .favh h3{font-size:18px;color:var(--teal)}
 </style>
-<section class="view" id="v-schedule" aria-label="일정과 찜">
-  <h2 style="font-size:26px">12월 18일 하루 일정</h2>
-  <ol class="tl">
-    <li><time>9:10–10:00</time><div><b>1교시 담임 시간</b></div></li>
-    <li class="hot"><time>10:00–10:50</time><div><b>2교시 동아리발표회</b><span id="n2"></span></div></li>
-    <li class="rest"><time>10:50–11:00</time><div><b>쉬는 시간</b></div></li>
-    <li class="hot"><time>11:00–11:50</time><div><b>3교시 동아리발표회</b><span id="n3"></span></div></li>
-    <li><time>12:00–12:20</time><div><b>4교시 발표회 정리 정돈</b></div></li>
-    <li class="rest"><time>12:20–13:10</time><div><b>점심시간</b></div></li>
-    <li><time>13:20–16:00</time><div><b>5~6교시 반별합창대회</b></div></li>
-    <li><time>16:00–16:20</time><div><b>7교시 종례 및 청소</b></div></li>
-  </ol>
+<section class="view" id="v-schedule" aria-label="찜과 일정">
   <h2 style="font-size:26px">내가 찜한 동아리</h2>
-  <p class="muted" style="font-size:14px;margin:4px 0 0">찜 목록은 이 휴대폰에만 저장돼요.</p>
+  <p class="muted" style="font-size:14px;margin:4px 0 0">교시별로 가까운 건물·층 순서로 정리했어요. 찜 목록은 이 휴대폰에만 저장돼요.</p>
   <div id="favs"></div>
+  <h2 style="font-size:26px;margin-top:30px">12월 18일 하루 일정</h2>
+  <ol class="tl">
+    <li data-s="550" data-e="600"><time>9:10–10:00</time><div><b>1교시 담임 시간</b></div></li>
+    <li class="hot" data-s="600" data-e="650"><time>10:00–10:50</time><div><b>2교시 동아리발표회</b><span id="n2"></span></div></li>
+    <li class="rest" data-s="650" data-e="660"><time>10:50–11:00</time><div><b>쉬는 시간</b></div></li>
+    <li class="hot" data-s="660" data-e="710"><time>11:00–11:50</time><div><b>3교시 동아리발표회</b><span id="n3"></span></div></li>
+    <li data-s="720" data-e="740"><time>12:00–12:20</time><div><b>4교시 발표회 정리 정돈</b></div></li>
+    <li class="rest" data-s="740" data-e="790"><time>12:20–13:10</time><div><b>점심시간</b></div></li>
+    <li data-s="800" data-e="960"><time>13:20–16:00</time><div><b>5~6교시 반별합창대회</b></div></li>
+    <li data-s="960" data-e="980"><time>16:00–16:20</time><div><b>7교시 종례 및 청소</b></div></li>
+  </ol>
 </section>
 </main>
 
@@ -213,11 +229,11 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-current=page]{color:#8fb9ef}}
 </style>
 <nav class="tabs" aria-label="메뉴">
-  <button data-tab="clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>동아리</button>
+  <button data-tab="clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M3.4 11h6M14.6 11h6M12 14.6v6.3"/></svg>동아리</button>
   <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>지도</button>
-  <button data-tab="contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/></svg>경진대회</button>
-  <button data-tab="major"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>주요 행사</button>
-  <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>일정·찜</button>
+  <button data-tab="contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v4.5H5zM12 4h3.5v4.5H12zM8.5 8.5H12V13H8.5zM15.5 8.5H19V13h-3.5z" fill="currentColor" stroke-width="0"/></svg>경진대회</button>
+  <button data-tab="major"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.2L7.5 21l4.5-2.4 4.5 2.4-1.5-6.8"/><path d="M12 6.3l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke-width="0"/></svg>주요 행사</button>
+  <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/><path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1"/></svg>찜·일정</button>
 </nav>
 
 <style>
@@ -284,6 +300,146 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img alt="학생이 올린 동아리 사진"><button aria-label="닫기">×</button></div>
 
+<style>
+/* ===== 깔끔한 자동차 테마 ===== */
+:root{--navy:#0d1b33;--bg:light-dark(#f5f7fa,#0a1220);--card:light-dark(#fff,#111b2e);--line:light-dark(#dfe5ee,#22304b);--soft:light-dark(#eef2f7,#16223a)}
+.top{position:relative;overflow:hidden;background:var(--navy) linear-gradient(160deg,#16305a 0%,#0d1b33 55%,#0a1528 100%);padding:calc(22px + env(safe-area-inset-top)) 0 0;min-height:0;display:block}
+.top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px);pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.brand img{width:50px;height:50px;box-shadow:none}
+.brand small{font-weight:600;opacity:.75;letter-spacing:.01em}
+.brand h1{font-size:40px;font-weight:800;letter-spacing:-.03em;text-shadow:none}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.dash div{padding:10px 0 10px 12px;border-left:1px solid rgba(255,255,255,.16)}
+.dash div:first-child{border-left:0;padding-left:0}
+.dash dt{font-size:12px;color:#7fd0d6;font-weight:600}
+.dash dd{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.dash small{font-size:13px;font-weight:600;opacity:.7;margin-left:2px}
+.statline{margin:10px 0 0;font-size:13px;opacity:.7}
+.sync{margin-top:2px}
+.lane{position:relative;height:96px;margin-top:6px;background:linear-gradient(90deg,rgba(255,255,255,.55) 0 28px,transparent 28px 56px) 0 calc(100% - 8px)/56px 2px repeat-x}
+.car{position:absolute;right:max(-30px,calc(50% - 400px));bottom:12px;width:min(310px,82vw);height:auto}
+.top+.stripes,.sub::after{content:"";display:block;height:7px;background:linear-gradient(#0b8fb3 0 3px,#fff 3px 4px,#7fd0d6 4px 7px)}
+.sub{box-shadow:none}
+.sub::after{position:absolute;left:0;right:0;bottom:-7px}
+.sub{background:var(--navy)}
+.view{padding-top:22px}
+.hs button{background:var(--navy)}
+.menu a{box-shadow:0 1px 2px rgba(10,20,40,.08),0 8px 20px rgba(10,20,40,.1);border-radius:16px;position:relative;overflow:hidden}
+.menu a::after{content:"";position:absolute;right:-14px;bottom:-14px;width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.14);box-shadow:0 0 0 14px rgba(255,255,255,.05)}
+.menu svg{width:38px;height:38px}
+.menu .m1{background:#123f7d}.menu .m2{background:#0b8fb3}.menu .m3{background:#d9412a}.menu .m5{background:#4c5fa8}.menu .m4{background:var(--navy)}
+.item h3{font-size:17px}
+.mcard{border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,20,40,.06)}
+.mcard.contest{border-left:1px solid var(--line);background:var(--card) linear-gradient(45deg,var(--soft) 25%,transparent 25% 75%,var(--soft) 75%) 100% 0/12px 12px no-repeat}
+.mcard.contest::before{content:"";position:absolute;right:16px;top:16px;width:30px;height:20px;background:repeating-conic-gradient(light-dark(#0d1b33,#cfd8e6) 0 25%,transparent 0 50%) 0 0/10px 10px;border:1.5px solid light-dark(#0d1b33,#cfd8e6);border-radius:2px}
+.mcard{position:relative}
+.tl li.hot{background:light-dark(#0d1b33,#1b3a6b);box-shadow:inset 0 -3px 0 #0b8fb3}
+.tabs{border-top:1px solid var(--line)}
+.tabs button{position:relative}
+.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#0b8fb3 0 50%,#7fd0d6 50%)}
+.chip[aria-pressed=true],:root[data-theme=dark] .chip[aria-pressed=true]{background:light-dark(#0d1b33,#0b8fb3);border-color:light-dark(#0d1b33,#0b8fb3);color:#fff}
+</style>
+<style>
+/* ===== 모션 ===== */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes driveIn{0%{transform:translateX(-120vw)}70%{transform:translateX(10px)}85%{transform:translateX(-4px)}100%{transform:none}}
+@keyframes lane{from{background-position:0 calc(100% - 8px)}to{background-position:-56px calc(100% - 8px)}}
+@keyframes spinW{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes zoomOff{0%{transform:none}12%{transform:translateX(-10px) rotate(-1deg)}55%{transform:translateX(120vw)}56%{transform:translateX(-120vw)}100%{transform:none}}
+@keyframes streak{from{transform:translateX(-110%) skewX(-20deg)}to{transform:translateX(160%) skewX(-20deg)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-12deg)}100%{transform:scale(1)}}
+@keyframes drop{0%{opacity:0;transform:translate(-50%,-160%)}60%{opacity:1;transform:translate(-50%,-40%)}100%{transform:translate(-50%,-50%)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-8deg)}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.brand,.dash div,.statline{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.dash div:nth-child(1){animation-delay:.15s}.dash div:nth-child(2){animation-delay:.25s}.dash div:nth-child(3){animation-delay:.35s}.statline{animation-delay:.45s}
+.carbtn{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.carbtn .car{animation:driveIn 1.3s cubic-bezier(.2,.75,.25,1) .2s both}
+.carbtn.zoom .car{animation:zoomOff 1.5s cubic-bezier(.55,0,.35,1) both}
+.lane{animation:lane .35s linear 6 .2s}
+.carbtn.zoom~*,.lane:has(.zoom){animation:lane .2s linear 8}
+.car .wh{transform-box:fill-box;transform-origin:center;animation:spinW .3s linear 4 .2s}
+.carbtn.zoom .car .wh{animation:spinW .18s linear 8}
+.car path[stroke="#ffe08a"]{animation:glow 2.4s ease-in-out infinite 1.5s}
+.car g:first-of-type{animation:up .4s ease-out both 1.1s}
+.snd{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;flex:none}
+.snd svg{width:22px;height:22px}.snd .off,.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block}
+.snd-top{position:absolute;right:max(12px,calc(50% - 348px));top:calc(14px + env(safe-area-inset-top));z-index:2}
+.sub small{margin-right:2px}
+.menu a{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.menu a:nth-child(1){animation-delay:.5s}.menu a:nth-child(2){animation-delay:.58s}.menu a:nth-child(3){animation-delay:.66s}.menu a:nth-child(4){animation-delay:.74s}.menu a:nth-child(5){animation-delay:.82s}
+.hs{animation:up .5s ease-out .42s both}
+.menu a::before{content:"";position:absolute;inset:-10% auto -10% 0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-110%) skewX(-20deg);pointer-events:none;z-index:2}
+.menu .m3::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+.menu a.go{transform:scale(.97)}
+.menu a.go::before{animation:streak .32s ease-in both}
+.menu a.go svg{transition:transform .3s cubic-bezier(.5,0,.75,0);transform:translateX(18px)}
+.menu a.m3.go svg{transition-duration:.6s}
+.view.enter{animation:slideIn .38s cubic-bezier(.2,.8,.2,1) both}
+.view.enter .item{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 40ms + 80ms)}
+.view.enter .mcard,.view.enter .bsec,.view.enter .tl li{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.view.enter .mcard:nth-child(3){animation-delay:.08s}.view.enter .mcard:nth-child(4){animation-delay:.16s}.view.enter .mcard:nth-child(n+5){animation-delay:.24s}
+.view.enter .tl li:nth-child(2){animation-delay:.05s}.view.enter .tl li:nth-child(3){animation-delay:.1s}.view.enter .tl li:nth-child(4){animation-delay:.15s}.view.enter .tl li:nth-child(n+5){animation-delay:.2s}
+.star.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.bpin{animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+.bpin:nth-of-type(2){animation-delay:.05s}.bpin:nth-of-type(3){animation-delay:.1s}.bpin:nth-of-type(4){animation-delay:.15s}.bpin:nth-of-type(5){animation-delay:.2s}.bpin:nth-of-type(n+6){animation-delay:.25s}
+.bpin.sel{animation:none;transform:translate(-50%,-50%) scale(1.15)}
+.tabs button[aria-current=page]::before{animation:grow .3s ease-out both}
+.tabs button:active svg{transform:scale(.9)}
+.mcard.contest::before{transform-origin:left center;animation:wave 1.6s ease-in-out infinite}
+#dsheet.on,#fsheet.on{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1) both}
+.tl li.hot{position:relative;overflow:hidden}
+.tl li.hot::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:linear-gradient(90deg,transparent,#7fd0d6,transparent);animation:streak 2.4s linear infinite}
+</style>
+<style>
+/* ===== 1~6 개선 ===== */
+.nowbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:light-dark(#e6f6fa,#0f2d3d);color:var(--ink);text-decoration:none;border:1.5px solid light-dark(#b5e3ee,#1f5a70)}
+.nowbar[hidden]{display:none}
+.nowbar b{font-size:18px;font-weight:800}
+.nowbar span{font-size:14px;color:var(--mut)}
+.nowbar em{font-style:normal;font-weight:700;color:light-dark(#05637d,#7fd0d6);font-size:14px;margin-left:auto}
+.nowbar .dot{width:10px;height:10px;border-radius:50%;background:#0b8fb3;box-shadow:0 0 0 0 rgba(11,143,179,.6);animation:live 1.6s ease-out infinite;flex:none}
+.nowbar.dday .dot{background:var(--mut);animation:none}
+@keyframes live{to{box-shadow:0 0 0 10px rgba(11,143,179,0)}}
+.chips{gap:8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
+.chip{height:44px;border-radius:22px;padding:0 16px}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px}
+.lhead .count{margin:0}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{height:38px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ghead{list-style:none;font-size:14px;font-weight:800;color:light-dark(#05637d,#7fd0d6);padding:16px 0 4px;border-bottom:2px solid var(--line)}
+.meta{gap:6px}
+.pc{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 8px;line-height:22px;white-space:nowrap}
+.pc.p2{background:light-dark(#dff3f8,#0f3a4a);color:light-dark(#05637d,#8fdcea)}
+.pc.p3{background:light-dark(#e2e9f6,#1b2f52);color:light-dark(#123f7d,#a9c3ee)}
+.pc.p23{background:light-dark(linear-gradient(90deg,#dff3f8,#e2e9f6),linear-gradient(90deg,#0f3a4a,#1b2f52));color:light-dark(#0d3b66,#bcd5f0)}
+.pc.p13{background:var(--soft);color:var(--mut)}
+.loc{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mut);margin-top:6px}
+.loc svg{width:15px;height:15px;flex:none}
+.tag.join{background:#d9412a}.tag.watch{background:transparent;color:var(--mut);border:1.5px solid var(--line);line-height:17px}.tag.joint{background:transparent;color:light-dark(#05637d,#7fd0d6);border:1.5px solid currentColor;line-height:17px}
+.dplace{margin-top:16px;padding:14px 16px;border-radius:14px;background:light-dark(#0d1b33,#16305a);color:#fff}
+.dplace .lbl,.dwhen .lbl{display:block;font-size:13px;font-weight:600;opacity:.75}
+.dplace b{display:block;font-size:22px;font-weight:800;line-height:1.25;margin-top:2px}
+.dplace small{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.dwhen{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--soft)}
+.dwhen .lbl{opacity:1;color:var(--mut);width:100%}
+.dwhen b{font-size:20px;font-weight:800}
+.dwhen span{font-size:16px;font-weight:600}
+.howbig{margin-top:10px;padding:12px 16px;border-radius:14px;border:1.5px solid light-dark(#f3b9ab,#6b2a1f);background:light-dark(#fff3ef,#2a1612)}
+.howbig .lbl{display:block;font-size:13px;font-weight:800;color:#d9412a}
+.howbig p{margin:2px 0 0;font-size:16px;font-weight:600}
+.dmap{margin-top:18px}
+.dmap .btn{width:100%;margin-top:10px}
+.teacher{font-size:14px;margin:18px 0 0}
+.tl li.now{outline:3px solid #0b8fb3;outline-offset:2px;border-radius:12px}
+.tl li.now b::after{content:"지금";display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#fff;background:#0b8fb3;border-radius:6px;padding:0 6px;line-height:20px;vertical-align:2px}
+.favnote{font-size:13px;margin:6px 0 0}
+</style>
 <script>
 {
 /* ===== 학교에서 설정할 곳 (GitHub에 올린 뒤 채우세요) =====
@@ -294,10 +450,10 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
    비워 두면 아래에 저장된 목록을 그대로 보여 줍니다. */
 const CONFIG = { sheetCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=477557726&single=true&output=csv', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSdDWsTNZ2aBSM7ElIEvM-smz0fnY2flW7QZrCw9p88yGnrjVQ/viewform', formEntry:'entry.456613946', photoCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=536825964&single=true&output=csv' };
 
-const COLS=["동아리명","발표 주제","유형","장소","교시","주요","한 줄","자세한","참여","담당"];
+const COLS=["동아리명","발표 주제","유형","장소","교시","주요","한 줄","자세한","참여 방법","담당","참가"];
 let CLUBS=[["건축구조연구반","건축모형 전시","전시","1-8","2교시","","피사의 사탑과 두바이 타워 모형으로 보는 건축 구조","피사의 사탑 모형으로 기울어진 탑이 쓰러지지 않는 무게중심의 원리를, 두바이 타워 모형으로 초고층 빌딩이 바람을 버티는 '버트레스 코어' 구조를 보여 줍니다.","자유 관람","이규복"],["공학리더반","탐구보고서 제작 결과물 영상 상영","발표","바로누리실","2교시","","한 해 동안의 공학 탐구 결과를 영상으로 상영","학생들이 쓴 탐구보고서를 바탕으로 주제 선정부터 실험·분석, 결론까지 담은 영상을 상영하고 학생이 직접 해설합니다. 도입 → 영상 상영과 해설 → 질의응답 순서로 50분 동안 진행해요.","좌석에 앉아 관람, 질의응답 시간에 자유롭게 질문","이소연, 허영주"],["발명기업가반","나만의 시제품 제작하기","체험","과학실험실1","2교시","","열전사로 나만의 이름표(네임택) 만들기","미리 잘라 둔 열전사지 글자 조각을 골라 직접 배치한 뒤, 열압착기로 눌러 붙여 나만의 네임택을 바로 완성하는 시제품 제작 체험입니다.","열압착기는 뜨거우니 동아리 학생 안내에 따라 사용","김대훈"],["교통사고사례연구반","운전면허 필기 모의 체험","체험","1-1","2교시","","실제 시험처럼 풀어 보는 운전면허 필기 모의고사","실제 시험과 같은 환경에서 운전면허 필기 모의고사를 풀어 보며 신호 체계, 도로 표지판, 어린이 보호구역 준수 사항 같은 핵심 교통법규를 익힙니다.","자유 참여","장민식"],["뉴미디어창작반","2026 뉴미디어창작반 제작 영상 발표","전시","뉴미디어창작실","2교시","","팀별로 만든 영상 작품 상영과 제작 뒷이야기","팀별로 기획 의도를 소개하고 완성 영상을 상영한 뒤 제작 비하인드와 편집 포인트를 나눕니다. 마지막에는 포스트잇으로 인상 깊은 연출과 아이디어를 주고받는 피드백 시간이 있어요.","관람 후 포스트잇·피드백 시트로 의견 남기기","김재혁"],["독서문화탐구반","추천 도서 전시 / 독서 굿즈 만들기 체험","전시·체험","도서실","2교시","","추천 도서 전시와 북 스퀴시 만들기","친구들의 관심사를 바탕으로 고른 추천 도서와 올해 '우리 학교의 책' 『아몬드』 관련 도서를 전시하고, 북 스퀴시 만들기 체험을 운영합니다.","전시는 자유 관람, 북 스퀴시 만들기는 현장 참여","한다솜"],["또래상담반","힐링부스 체험","체험","Wee클래스","2교시","","표정과 몸짓으로 감정 맞히기, 힐링부스","두 사람이 짝을 지어 한 명은 감정 카드의 감정을 말없이 표정과 몸짓으로 표현하고, 다른 한 명이 제한 시간 안에 맞히는 스피드 게임입니다. 함께 웃으며 스트레스를 풀 수 있어요.","2인 1조로 참여","김혜진"],["미래모빌리티서포터즈반","포트폴리오 전시","전시","응용프로그래밍실2","2교시","","한 해 활동을 담은 포트폴리오 전시","동아리 활동과 개인별 학습 과정, 주요 성과를 정리한 포트폴리오를 전시합니다.","자유 관람","홍정순"],["방송반","방송 기자재를 활용한 방송 제작","전시·발표","방송실","2~3교시","","방송 장비 전시와 사용법 안내, 발표회 현장 촬영","방송실에 방송 기자재를 전시하고 찾아온 학생에게 사용법을 알려 줍니다. 촬영 장비로 다른 동아리의 발표와 전시를 촬영하며 교내를 돌아다녀요.","방송실 방문 시 장비 설명을 들을 수 있음","강유진"],["산업기술동향연구반","산업기술동향연구","전시","2-1","3교시","","연구한 산업 기술과 미래 유망 기술 전시","동아리 시간에 연구한 기술들을 정리해 전시하고, 기술력이 좋은 기업과 앞으로 더 발전할 기술에 대해 이야기를 나눕니다.","자유 관람","구혜림"],["세계문화탐구반","세계 다양한 문화별 특징","전시","1-5","2~3교시","","나라별 문화 조사 보고서와 세계 문화유산 모형","학생마다 관심 있는 나라의 문화를 조사한 보고서를 전시하고, 세계 문화유산 모형을 직접 만들어 함께 전시합니다.","자유 관람","나윤정"],["수학사고확장반","데스모스를 활용한 수학 퀴즈 체험 / 명제 젠가","체험","도서실","3교시","","데스모스 수학 방탈출과 명제 젠가","휴대폰이나 태블릿으로 데스모스 수학 방탈출(도형, 소인수분해, 유리수와 정수, 집합)에 도전하고, 명제의 참·거짓을 따지는 수학 젠가 보드게임을 합니다.","방탈출은 개인 휴대폰 사용 가능","이효정"],["스포츠영어콘텐츠분석반","해외 유명 축구선수 영문 프로필 및 전술 분석 전시","전시","2-5","2교시","","해외 축구 스타의 영문 프로필과 전술 분석","부원별 최애 해외 축구 선수의 영문 인포그래픽 포스터와 포지션·전술 강점·시그니처 플레이를 정리한 분석 보드를 전시합니다. 가장 인상 깊은 선수에게 스티커를 붙이는 투표 보드도 있어요.","'나의 최애 월드클래스' 스티커 투표 참여","심윤희"],["아트모티브반","환경 개선 벽화작업","전시","본관 1층 벽화","2교시","","학교 벽을 새로 바꾼 벽화 작품 감상","노후된 벽을 학교 설립 연도에 나온 포니와 교목·교화·교조로 꾸민 벽화를 감상하고, 처음 벽 사진과 비교하며 제작 과정 설명을 듣습니다.","선착순 10명 벽화 배경 셀카 촬영","조윤국"],["업사이클링 스티치반","생활 속 업사이클링 제품 전시","전시","1-4","2교시","","버려지는 물건으로 만든 업사이클링 제품","커피박 화분, 이면지 포스트잇, 열매 수세미와 플라스틱 컵으로 만든 보관함, 급식 쌀포대 에코백 등 생활 속 업사이클링 제품을 전시합니다.","관람 학생에게 이면지 포스트잇 배부","이혜진"],["역사탐구프로젝트반","활동 내용 전시 및 역사 퀴즈","전시·체험","1-2","2교시","","한 해 활동 전시와 상품이 걸린 역사 퀴즈","나라를 사랑하는 마음을 담은 한 해 활동을 칠판에 전시하고, 역사 퀴즈를 진행합니다. 뽑기판으로 참여한 모든 학생에게 상품을 줘요.","퀴즈 참여 시 뽑기판으로 상품 지급","김혜지"],["유네스코 인권연구반","기술과 인권의 만남, 지속가능한 미래를 그리다","전시·체험","1-6","2~3교시","","기술과 인권의 만남, 지속가능한 미래 전시","기술과 이동의 인권, 기후 정의와 순환경제, 차별 없는 일터와 학교를 주제로 한 3개 전시관을 둘러본 뒤, 참여존에서 혐오 표현 바꾸기 보드와 트롤리 딜레마·AI 윤리 스티커 투표에 참여합니다.","참여존에서 스티커 투표와 언어 순화 보드 참여","한성화"],["응급처치반","내 몸 알기(바이탈 체험)","체험","보건실","2교시","","내 몸 알기, 혈압 재기 체험","훈련된 응급처치반 학생들이 희망하는 학생의 혈압을 재어 줍니다. 정상 범위를 벗어나면 보건 선생님과 건강 상담을 안내해요.","희망자 누구나, 전 학년 참여 가능","강지연"],["인공지능자율주행연구반","1000원으로 사랑나눔 LEVEL5 팝콘 행사","전시·판매","신관 현관 로비","1~3교시","O","1,000원 사랑나눔 팝콘, 수익금 전액 기부","팝콘을 1개에 1,000원에 판매하고, 판매 수익은 굿네이버스에 기부합니다. 동아리 학생들이 교대로 운영해요.","팝콘 1개 1,000원 (현금 준비)","김상현"],["인문사회독서반","소장도서 전시","전시","1-3","2교시","","활동 때 읽은 소장 도서 전시","인문사회독서반 활동에서 함께 읽은 소장 도서를 한 시간 동안 전시합니다.","자유 관람","장재윤"],["자동차 모형 창작반","나만의 머신으로 트랙을 질주하라!","전시·체험","2-3","2~3교시","","나만의 머신으로 트랙을 질주하라!","부원들이 직접 설계하고 튜닝한 모형 자동차의 주행 기록을 재고 토너먼트 경기를 펼칩니다. 공기역학, 기어비, 무게중심 같은 원리가 실제로 어떻게 작용하는지 볼 수 있어요.","트랙 주행 기록 측정과 토너먼트 관람","한건희"],["자동차덴트반","자동차덴트 기능경진대회","대회","미래자동차2관","2~3교시","O","차량 패널 덴트 복원 기능경진대회","펀치로 일부러 찌그러뜨린 차량 패널 한 곳을 글루덴트와 덴트로드로 15분 안에 복원하는 대회입니다. 복원 상태를 점수로 매겨 시상해요.","제한시간 15분, 작업 공간에 들어가지 말고 관람","강한수"],["자동차동역학시뮬레이션연구반","심레이싱 체험","체험","미래자동차5관 AR·VR실","2교시","O","레이싱 시뮬레이터로 즐기는 심레이싱","레이싱 휠과 페달로 이루어진 시뮬레이터로 가상 서킷을 직접 달려 봅니다. 랩타임을 재서 기록을 비교하고, 조향·가속·제동·코너링 원리도 쉽게 설명해 줘요.","참가자별 랩타임 측정, 기록 도전 가능","이정호"],["자동차디테일링심화반","자동차디테일링 기능경진대회","대회","드림센터 2층 전기차실습실","2교시","O","자동차 후드 광택 기능경진대회","차량 후드를 탈지·건조한 뒤 콤파운드와 광택기로 연마하고 왁스로 마무리하는 대회입니다. 광택 상태가 가장 좋은 학생에게 상을 줘요.","광택기 작업 중에는 거리를 두고 관람","고훈국"],["자동차전기전자실무반","전자(사이렌, 깜빡이) 발표 대회","발표","미래자동차1관 전기실습실","2~3교시","","전자 사이렌·깜빡이 회로 만들기 발표","전자 사이렌 회로와 전자 깜빡이 회로의 원리를 이해하고 직접 만든 뒤, 회로가 제대로 작동하는지 시험합니다.","자유 관람","이규한"],["자동차정비실무반","자동차 경정비 기술 경진대회","대회","미래자동차1관 1층 실습실","2교시","O","자동차 경정비 기술 경진대회","팀을 나눠 경정비 항목 5가지를 수행하고, 정비 정확도와 시간을 체크리스트로 평가해 가장 높은 점수의 팀이 이깁니다. 카테크니션반과 같은 장소에서 진행해요.","작업 구역 밖에서 관람","김자온"],["자동차정비전공심화반","자동차 전장 회로 구성 체험","체험","미래자동차3관 1층 실습실","2~3교시","","전조등·방향지시등 전장 회로 만들기","배터리, 퓨즈, 릴레이, 스위치의 역할을 배우고 전조등과 방향지시등 회로를 직접 구성해 봅니다. 회로시험기로 전압과 저항을 재고 고장 진단 시연도 볼 수 있어요. 2교시는 성과 전시와 체험, 3교시는 시연과 체험입니다.","체험 전 안전교육을 받은 뒤 참여","이건주"],["자동차차체수리전공심화반","용접 경진대회","대회","차체수리실습실","2~3교시","O","용접 경진대회","주어진 모재로 지도 교사의 작업 지침에 따라 용접을 하고, 차체수리 기능사 채점 기준으로 순위를 정합니다.","용접 불꽃이 튀니 안전 거리 유지","이헌태"],["자동차튜닝연구반","자동차 랩핑 기능경진대회","대회","미래자동차5관 틴팅실","2~3교시","O","사이드미러 랩핑 기능경진대회","똑같은 사이드미러 커버에 50×50cm 필름 한 장으로 30분 안에 랩핑 시공을 하는 대회입니다. 밀착도와 마감 완성도 등 100점 만점으로 심사하고 참가자의 20% 이내를 시상해요.","재학생 희망자 15명 선착순 접수, 보안경·베임방지장갑 착용 필수","국중식"],["자동차페인팅전공심화반","퍼티작업 경진대회","대회","미래자동차2관","2~3교시","O","퍼티 작업 경진대회","퍼티 도포, 성형, 면 다듬기 등 도장 작업의 기초 과정을 수행하고 정확도, 표면 평활도, 작업 시간으로 평가합니다. 대회 뒤에는 참가자별 결과와 우수 사례를 나눠요.","작업 구역 밖에서 관람","김건영"],["자율주행자동차연구반","1/5 자율주행자동차 시연","전시","미래자동차5관 자율주행실습실","2교시","O","1/5 크기 자율주행자동차 트랙 주행 시연","유아 전동차를 개조해 만든 1/5 크기 자율주행자동차를 전시하고, AI로 도로 상황을 학습한 차가 실습실 트랙을 스스로 달리는 시연을 합니다. 성균관대 자율주행 대회 참가 영상도 상영해요.","트랙 밖에서 관람","전병두"],["전기기능실무반","시퀀스 제어","전시","미래자동차1관 3층 실습실","3교시","","순서대로 움직이는 시퀀스 제어 작품 전시","미리 정한 순서와 시간에 따라 단계별로 작동하는 시퀀스 제어 시스템 작품을 전시합니다.","자유 관람","강영준"],["전기자동차탐구반","전기자동차 체험","체험","드림센터 2층 전기차실습실","2교시","O","아이오닉5·EV9·BMW X1 전기차 체험","드림센터 2층에서 아이오닉5, EV9, BMW X1의 전기차 시스템을 직접 살펴보고 체험합니다.","2교시에만 운영","정용인"],["전략사고수학반","원주율 3.14와 관련된 간단 수학 게임","체험","2-4","3교시","","원주율 3.14로 즐기는 수학 게임","타이머 3.14초 맞히기, 책을 펼쳐 314쪽에 가깝게 펴기, 주사위로 3·1·4 만들기, 완벽한 원 그리기 게임을 합니다. 원 그리기 1~5등에게는 선물을 줘요.","게임마다 1~3명 참여, 원 그리기 상위 5명 선물","김주은"],["정보기술전공심화반","프로그램 전시","전시","IT영재기능반실","2교시","","짧은 시간에 개발한 프로그램 결과물 전시","동아리 학생들이 단시간에 개발한 프로그램 결과물을 전시하고 안내합니다.","자유 관람","박윤미"],["카뷰티반","자동차카뷰티 기능경진대회","대회","미래자동차2관 도장실습실","2~3교시","O","차량 패널 손상 복원 기능경진대회","차량 패널의 손상 부위를 확인하고 퍼티 도포, 건조, 연마로 복원하는 대회입니다. 가장 평평하게 복원한 학생에게 상을 줘요.","작업 구역 밖에서 관람","최준석"],["카썸플레이스반·바리스타반","드립커피 시음회","체험","교직원식당 앞 복도","3교시","","핸드드립 커피 시음회","드립백을 만드는 과정과 핸드드립 추출 과정을 시연하고, 직접 내린 커피를 시음합니다. 원두 산지별로 향미를 비교해 볼 수도 있어요.","시음 후 쓰레기는 지정된 통에, 학생 안내에 따라 줄 서기","류서진, 양보영, 이로사"],["카테크니션반","자동차 경정비 기술 경진대회","대회","미래자동차1관 1층 실습실","2교시","O","자동차 경정비 기술 경진대회","팀을 나눠 경정비 항목 5가지를 수행하고, 정비 정확도와 시간을 체크리스트로 평가해 가장 높은 점수의 팀이 이깁니다. 자동차정비실무반과 같은 장소에서 진행해요.","작업 구역 밖에서 관람","이주학"],["코딩드론반","드론 날리기 체험","체험","미래자동차5관 3층","3교시","","드론 조종과 비행 체험","코드론 EDU와 코드론 MINI로 드론의 구조와 센서 원리를 배우고, 조종·비행·착륙을 직접 해 봅니다.","동아리 학생의 설명을 들은 뒤 비행","성기오"],["탄소중립연구반","태양열 전지 체험","체험","미래자동차3관 실습실(학생부 뒤)","2교시","","태양열 전지 충전 체험","태양열 전지 충전 시스템의 원리와 사용 방법을 설명하고 직접 체험해 봅니다.","자유 참여","주민수"],["피지컬 컴퓨팅 연구반","미래를 그리는 알고리즘 대회","대회","응용프로그래밍실3","3교시","O","미래를 그리는 알고리즘 대회","대회 주제가 주어지면 준비된 도구로 나만의 아이디어를 담은 알고리즘 과제를 만들어 제출합니다.","현장에서 주제를 받고 과제 제출","이재영"],["한문자격증반","협동 한자쓰기 체험","체험","도제프로젝트실","3교시","","줄을 함께 잡고 쓰는 협동 한자 쓰기","여러 사람이 각기 다른 줄을 잡고 함께 붓을 움직여 自動車(자동차) 같은 한자를 씁니다. 획수가 적은 글자부터 점점 많은 글자로 도전하고, 우리나라에서 획수가 가장 많은 한자도 찾아봐요.","여럿이 함께 참여","채은희"]];
 const ROOMS={"2-8":{"b":"신관","f":"5층","x":34,"y":8.5,"note":"","alias":[]},"3-8":{"b":"신관","f":"5층","x":41,"y":8.5,"note":"","alias":[]},"3-7":{"b":"신관","f":"5층","x":49,"y":8.5,"note":"","alias":[]},"3-6":{"b":"신관","f":"5층","x":56,"y":8.5,"note":"","alias":[]},"3-5":{"b":"신관","f":"5층","x":63,"y":8.5,"note":"","alias":[]},"미술실":{"b":"신관","f":"5층","x":20,"y":8.5,"note":"","alias":[]},"도서실":{"b":"신관","f":"4층","x":16,"y":15.5,"note":"","alias":["도서관","신관 4층 도서관","도서실(라운지)"]},"2-5":{"b":"신관","f":"4층","x":34,"y":15.5,"note":"","alias":[]},"2-4":{"b":"신관","f":"4층","x":41,"y":15.5,"note":"","alias":[]},"2-3":{"b":"신관","f":"4층","x":49,"y":15.5,"note":"","alias":[]},"2-2":{"b":"신관","f":"4층","x":56,"y":15.5,"note":"","alias":[]},"2-1":{"b":"신관","f":"4층","x":63,"y":15.5,"note":"","alias":[]},"IT영재기능반실":{"b":"신관","f":"3층","x":27,"y":24,"note":"정보기술전공심화동아리실","alias":["IT영재기능반","정보기술전공심화동아리실","스마트콘텐츠실"]},"2-7":{"b":"신관","f":"3층","x":34,"y":24,"note":"","alias":[]},"2-6":{"b":"신관","f":"3층","x":41,"y":24,"note":"","alias":[]},"1-6":{"b":"신관","f":"3층","x":49,"y":24,"note":"","alias":[]},"1-5":{"b":"신관","f":"3층","x":56,"y":24,"note":"","alias":[]},"1-4":{"b":"신관","f":"3층","x":63,"y":24,"note":"","alias":[]},"방송실":{"b":"신관","f":"2층","x":27,"y":47,"note":"","alias":[]},"바로누리실":{"b":"신관","f":"2층","x":49,"y":47,"note":"","alias":[]},"1-8":{"b":"신관","f":"2층","x":56,"y":47,"note":"","alias":[]},"신관 현관 로비":{"b":"신관","f":"1층","x":25,"y":69,"note":"학생부 앞","alias":["학생부 앞 로비","학생부앞 로비","신관현관입구"]},"교직원식당 앞 복도":{"b":"신관","f":"1층","x":38,"y":69,"note":"","alias":["교직원 식당 앞 복도","교직원식당"]},"1-7":{"b":"신관","f":"1층","x":47,"y":69,"note":"","alias":[]},"Wee클래스":{"b":"신관","f":"1층","x":56,"y":69,"note":"","alias":["위클래스","Wee 클래스","위(Wee) 클래스"]},"도제프로젝트실":{"b":"신관","f":"1층","x":65,"y":69,"note":"","alias":[]},"응용프로그래밍실3":{"b":"본관","f":"4층","x":66,"y":30,"note":"","alias":["응용프로그래밍 1실","응용프로그래밍1실"]},"자동차디자인실":{"b":"본관","f":"4층","x":76,"y":31,"note":"","alias":[]},"응용프로그래밍실2":{"b":"본관","f":"4층","x":76,"y":37,"note":"","alias":[]},"1-3":{"b":"본관","f":"2층","x":66,"y":76.5,"note":"","alias":[]},"1-2":{"b":"본관","f":"2층","x":66,"y":79,"note":"","alias":[]},"1-1":{"b":"본관","f":"2층","x":66,"y":81.5,"note":"","alias":[]},"보건실":{"b":"본관","f":"1층","x":87,"y":76,"note":"","alias":[]},"과학실험실1":{"b":"본관","f":"1층","x":95,"y":76,"note":"","alias":["과학실"]},"본관 1층 벽화":{"b":"본관","f":"1층","x":95,"y":72.5,"note":"과학실 옆 복도 끝 벽","alias":[]},"드림센터 2층 전기차실습실":{"b":"드림센터","f":"2층","x":25,"y":87.5,"note":"","alias":["드림센터 2층","한독모터스 드림센터 2층 실습실"]},"미래자동차1관 1층 실습실":{"b":"미래자동차1관","f":"1층","x":null,"y":null,"note":"","alias":[]},"미래자동차1관 전기실습실":{"b":"미래자동차1관","f":"2층","x":null,"y":null,"note":"","alias":[]},"미래자동차1관 3층 실습실":{"b":"미래자동차1관","f":"3층","x":null,"y":null,"note":"창의반","alias":[]},"뉴미디어창작실":{"b":"미래자동차1관","f":"","x":null,"y":null,"note":"","alias":[]},"미래자동차2관":{"b":"미래자동차2관","f":"","x":null,"y":null,"note":"","alias":[]},"미래자동차2관 도장실습실":{"b":"미래자동차2관","f":"1층","x":null,"y":null,"note":"","alias":[]},"미래자동차3관 1층 실습실":{"b":"미래자동차3관","f":"1층","x":null,"y":null,"note":"","alias":[]},"차체수리실습실":{"b":"미래자동차3관","f":"1층","x":null,"y":null,"note":"","alias":[]},"미래자동차3관 실습실(학생부 뒤)":{"b":"미래자동차3관","f":"","x":null,"y":null,"note":"학생부 뒤","alias":[]},"미래자동차5관 AR·VR실":{"b":"미래자동차5관","f":"1층","x":null,"y":null,"note":"","alias":[]},"미래자동차5관 틴팅실":{"b":"미래자동차5관","f":"1층","x":null,"y":null,"note":"","alias":[]},"미래자동차5관 자율주행실습실":{"b":"미래자동차5관","f":"3층","x":null,"y":null,"note":"","alias":[]},"미래자동차5관 3층":{"b":"미래자동차5관","f":"3층","x":null,"y":null,"note":"","alias":[]}};
-const BLD={"신관":[55,27],"본관":[69,34],"복지관":[41,31],"미래자동차1관":[27,37],"미래자동차2관":[8,43],"미래자동차5관":[56,41],"미래자동차3관":[82,46],"체육관":[93,51],"기숙사":[17,56],"드림센터":[22,76]};
+const BLD={"신관":[50,24],"본관":[69,34],"복지관":[41,31],"미래자동차1관":[27,37],"미래자동차2관":[8,43],"미래자동차5관":[60,43],"미래자동차3관":[82,46],"체육관":[93,51],"기숙사":[17,56],"드림센터":[22,76]};
 const BORDER=["신관","본관","미래자동차1관","미래자동차2관","미래자동차3관","미래자동차5관","드림센터","복지관","체육관","기숙사"];
 const PT={1:["9:10","10:00"],2:["10:00","10:50"],3:["11:00","11:50"],4:["12:00","12:20"]};
 const TYPES=["체험","전시","대회","발표","판매"];
@@ -306,7 +462,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const norm=s=>String(s||"").replace(/[\s()·.\-_/]/g,"").toLowerCase();
 const RIDX={};for(const [k,v] of Object.entries(ROOMS)){RIDX[norm(k)]=k;for(const a of v.alias)RIDX[norm(a)]=k}
 
-function toClub(r){return{name:r[0]||"",title:r[1]||"",type:r[2]||"",place:r[3]||"",per:r[4]||"",major:/o|ㅇ|y|예/i.test(r[5]||""),short:r[6]||"",desc:r[7]||"",how:r[8]||"",teacher:r[9]||""}}
+function toClub(r){return{name:r[0]||"",title:r[1]||"",type:r[2]||"",place:r[3]||"",per:r[4]||"",major:/o|ㅇ|y|예/i.test(r[5]||""),short:r[6]||"",desc:r[7]||"",how:r[8]||"",teacher:r[9]||"",join:r[10]||""}}
 CLUBS=CLUBS.map(toClub);
 function room(c){
   const key=RIDX[norm(c.place)];
@@ -318,42 +474,71 @@ function room(c){
 function span(p){const m=String(p).match(/(\d)\D*?[~\-–/]\D*?(\d)/);if(m)return[+m[1],+m[2]];const s=String(p).match(/\d/);return s?[+s[0],+s[0]]:null}
 function ptime(p){const s=span(p);if(!s||!PT[s[0]]||!PT[s[1]])return p;return PT[s[0]][0]+"–"+PT[s[1]][1]}
 function inP(c,k){if(!k)return true;const s=span(c.per);return s&&s[0]<=k&&k<=s[1]}
+const cid=c=>{let h=5381;for(const ch of c.name)h=(h*33^ch.codePointAt(0))>>>0;return h.toString(36)};
+const idxOf=id=>CLUBS.findIndex(c=>cid(c)===id);
+const canJoin=c=>c.join?(/o|ㅇ|가능|참가/i.test(c.join)&&!/관람/.test(c.join)):/(선착순|접수|희망자|참가 신청)/.test(c.how);
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+function perChip(c){const s=span(c.per);const k=!s?"p13":s[0]===s[1]?(s[0]===2?"p2":s[0]===3?"p3":"p13"):(s[0]===2&&s[1]===3?"p23":"p13");return`<span class="pc ${k}">${esc(c.per)} ${esc(ptime(c.per))}</span>`}
+function placeKey(c){const r=room(c);const b=BORDER.indexOf(r.b);return[b<0?99:b,parseInt(r.f)||0,r.label]}
+function byPlace(a,b){const x=placeKey(a),y=placeKey(b);return x[0]-y[0]||x[1]-y[1]||x[2].localeCompare(y[2],"ko")||a.name.localeCompare(b.name,"ko")}
 const types=c=>TYPES.filter(t=>c.type.includes(t));
-const tags=c=>types(c).map(t=>`<span class="tag" style="background:var(--t-${t})">${t}</span>`).join(" ")+(c.major&&!c.type.includes("대회")?` <span class="tag major">주요</span>`:"");
+const tags=c=>types(c).map(t=>`<span class="tag" style="background:var(--t-${t})">${t}</span>`).join(" ")+(c.type.includes("대회")?(canJoin(c)?` <span class="tag join">직접 참가</span>`:` <span class="tag watch">관람</span>`):"")+(c.major&&!c.type.includes("대회")?` <span class="tag major">주요</span>`:"");
 const whereTxt=r=>{const b=r.b!=="기타"?r.b:"";const l=r.label.replace(b,"").replace(r.f,"").replace(/\s+/g," ").trim();return[b,r.f,l].filter(Boolean).join(" ")};
 
 /* 찜 */
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("gasc-club-fav")||"[]"))}catch(e){}
 function saveFav(){try{localStorage.setItem("gasc-club-fav",JSON.stringify([...FAV]))}catch(e){}}
-function toggleFav(n){FAV.has(n)?FAV.delete(n):FAV.add(n);saveFav();renderAll()}
+function toggleFav(n){const add=!FAV.has(n);add?FAV.add(n):FAV.delete(n);saveFav();renderAll();if(add){SFX.ping();const i=CLUBS.findIndex(c=>c.name===n);document.querySelectorAll(`[data-fav="${i}"]`).forEach(b=>b.classList.add("pop"))}else SFX.tick()}
 const starSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
 
 /* 목록 */
-const F={type:"",per:0,q:""};let MP=0;
+const F={type:"",per:0,q:"",sort:"name"};let MP=0,AUTO=true;
 function chips(el,opts,cur,on){el.innerHTML=opts.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".chip");if(b)on(b.dataset.v)}}
-const PER_OPTS=[[0,"전체 교시"],[2,"2교시 10:00"],[3,"3교시 11:00"]];
-function row(c,i){const r=room(c);return`<li class="item"><button class="open" data-i="${i}"><div class="club">${esc(c.name)}</div><h3>${esc(c.title||c.short)}</h3><div class="meta">${tags(c)}<span>${esc(whereTxt(r))}</span><span>${esc(c.per)} ${esc(ptime(c.per))}</span></div></button><button class="star" data-fav="${i}" aria-pressed="${FAV.has(c.name)}" aria-label="${esc(c.name)} 찜하기">${starSvg}</button></li>`}
+const perOpts=()=>{const st=nowState(),cur=st.phase==="on"?st.p:0;return[[0,"전체"],[2,"2교시 10:00~"+(cur===2?" · 지금":"")],[3,"3교시 11:00~"+(cur===3?" · 지금":"")]]};
+function nowState(){const d=window.__NOW?new Date(window.__NOW):new Date();const day=d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===18;
+  const days=Math.round((new Date(2026,11,18)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5),m=d.getHours()*60+d.getMinutes();
+  if(!day)return{day:false,days,m};if(m<600)return{day:true,phase:"before",next:2,m};if(m<650)return{day:true,phase:"on",p:2,end:"10:50",m};
+  if(m<660)return{day:true,phase:"break",next:3,m};if(m<710)return{day:true,phase:"on",p:3,end:"11:50",m};return{day:true,phase:"after",m}}
+let NOWKEY="";
+function renderNow(){
+  const st=nowState(),bar=$("#nowbar");const n=k=>CLUBS.filter(c=>inP(c,k)).length;let html="",go=0;
+  if(st.phase==="on"){go=st.p;html=`<span class="dot"></span><b>지금 ${st.p}교시 진행 중</b><span>${n(st.p)}곳 · ${st.end} 종료</span><em>지도에서 보기 →</em>`}
+  else if(st.phase==="break"){go=3;html=`<span class="dot"></span><b>쉬는 시간</b><span>11:00 3교시 시작 · ${n(3)}곳</span><em>지도에서 보기 →</em>`}
+  else if(st.phase==="before"){go=2;html=`<span class="dot"></span><b>10:00 2교시 시작</b><span>${n(2)}곳 운영</span><em>지도에서 보기 →</em>`}
+  else if(st.phase==="after"){html=`<b>오늘 동아리발표회가 끝났어요</b><span>함께해 주셔서 고마워요</span>`}
+  else if(st.days>0){html=`<span class="dot"></span><b>D-${st.days}</b><span>12월 18일(금) 2~3교시 10:00–11:50</span>`}
+  bar.hidden=!html;bar.innerHTML=html;bar.classList.toggle("dday",!st.day);bar.dataset.go=go;bar.setAttribute("href",go?"#map":"#schedule");
+  if(st.day&&AUTO&&(st.phase==="on"||st.phase==="break"||st.phase==="before")){const t=st.p||st.next;F.per=t;MP=t}
+  if(st.day&&AUTO&&st.phase==="after"){F.per=0;MP=0}
+  document.querySelectorAll(".tl li").forEach(li=>li.classList.toggle("now",st.day&&st.m>=+li.dataset.s&&st.m<+li.dataset.e));
+  return st.day+(st.phase||"")+(st.p||"")+st.days;
+}
+function row(c,i,k=0){const r=room(c);return`<li class="item" style="--d:${Math.min(k,10)}"><button class="open" data-i="${i}"><div class="club">${esc(c.name)}</div><h3>${esc(c.title||c.short)}</h3><div class="meta">${tags(c)}${perChip(c)}</div><div class="loc">${PIN}${esc(whereTxt(r)||c.place)}</div></button><button class="star" data-fav="${i}" aria-pressed="${FAV.has(c.name)}" aria-label="${esc(c.name)} 찜하기">${starSvg}</button></li>`}
 function renderList(){
   chips($("#fType"),[["","전체"],...TYPES.filter(t=>CLUBS.some(c=>c.type.includes(t))).map(t=>[t,t])],F.type,v=>{F.type=v;renderList()});
-  chips($("#fPer"),PER_OPTS,F.per,v=>{F.per=+v;renderList()});
+  chips($("#fPer"),perOpts(),F.per,v=>{F.per=+v;AUTO=false;renderList()});
   const q=norm(F.q);
-  const out=CLUBS.map((c,i)=>[c,i]).filter(([c])=>(!F.type||c.type.includes(F.type))&&inP(c,F.per)&&(!q||norm([c.name,c.title,c.short,c.place,room(c).b,c.teacher,c.type].join(" ")).includes(q)))
-    .sort((a,b)=>a[0].name.localeCompare(b[0].name,"ko"));
+  const out=CLUBS.map((c,i)=>[c,i]).filter(([c])=>(!F.type||c.type.includes(F.type))&&inP(c,F.per)&&(!q||norm([c.name,c.title,c.short,c.place,whereTxt(room(c)),c.per,ptime(c.per),c.desc,c.how,c.teacher,c.type].join(" ")).includes(q)))
+    .sort((a,b)=>F.sort==="place"?byPlace(a[0],b[0]):a[0].name.localeCompare(b[0].name,"ko"));
   $("#count").textContent=out.length+"개 동아리";
-  $("#list").innerHTML=out.map(([c,i])=>row(c,i)).join("")||`<li class="empty">찾는 동아리가 없어요. 검색어나 필터를 바꿔 보세요.</li>`;
+  document.querySelectorAll("#sortSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===F.sort));
+  let gh="";
+  $("#list").innerHTML=out.map(([c,i],k)=>{let h="";if(F.sort==="place"){const r=room(c),g=[r.b!=="기타"?r.b:"기타 장소",r.f].filter(Boolean).join(" ");if(g!==gh){gh=g;h=`<li class="ghead">${esc(g)}</li>`}}return h+row(c,i,k)}).join("")||`<li class="empty">찾는 동아리가 없어요. 검색어나 필터를 바꿔 보세요.</li>`;
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-fav]");if(f){toggleFav(CLUBS[+f.dataset.fav].name);return}
-  const o=e.target.closest("[data-i]");if(o){location.hash="club-"+o.dataset.i}
+  const o=e.target.closest("[data-i]");if(o){SFX.tick();location.hash="club-"+cid(CLUBS[+o.dataset.i])}
 });
 $("#q").addEventListener("input",e=>{F.q=e.target.value;renderList()});
-$("#hs").addEventListener("submit",e=>{e.preventDefault();const v=$("#hq").value.trim();F.q=v;F.type="";F.per=0;$("#q").value=v;renderList();$("#hq").blur();location.hash="clubs"});
+$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.dataset.s===F.sort)return;F.sort=b.dataset.s;SFX.tick();renderList()});
+$("#nowbar").addEventListener("click",()=>{const g=+$("#nowbar").dataset.go;if(g){MP=g;AUTO=false;renderMap()}});
+$("#hs").addEventListener("submit",e=>{e.preventDefault();const v=$("#hq").value.trim();F.q=v;F.type="";F.per=0;AUTO=false;$("#q").value=v;renderList();$("#hq").blur();SFX.shift();location.hash="clubs"});
 
 /* 지도 */
 function byBuilding(k){const m={};CLUBS.forEach((c,i)=>{if(!inP(c,k))return;const r=room(c);(m[r.b]=m[r.b]||[]).push([c,i,r])});return m}
 let SELB="";
 function renderMap(){
-  chips($("#mPer"),PER_OPTS,MP,v=>{MP=+v;renderMap()});
+  chips($("#mPer"),perOpts(),MP,v=>{MP=+v;AUTO=false;renderMap()});
   const m=byBuilding(MP);
   const cam=$("#campus");cam.querySelectorAll(".bpin").forEach(p=>p.remove());
   Object.entries(BLD).forEach(([b,[x,y]],bi)=>{if(!m[b])return;cam.insertAdjacentHTML("beforeend",`<button class="bpin${SELB===b?" sel":""}" style="left:${x}%;top:${y}%" data-b="${bi}" aria-label="${esc(b)} ${m[b].length}개">${m[b].length}</button>`)});
@@ -370,7 +555,10 @@ $("#blist").addEventListener("click",e=>{const p=e.target.closest("[data-plan]")
 
 /* 층별안내도 */
 const ZOOMS=[100,170,240,320];let ZI=2;
-function openPlan(focusKey){
+let PLANFOCUS=null,PLANFROM="";
+function openPlan(k){PLANFOCUS=k;if(location.hash==="#plan")showPlan(k);else{PLANFROM=location.hash;location.hash="plan"}}
+function hidePlan(){$("#fsheet").classList.remove("on");if(!$("#dsheet").classList.contains("on"))document.body.style.overflow=""}
+function showPlan(focusKey){
   const fp=$("#fplan");fp.querySelectorAll(".fpin").forEach(p=>p.remove());
   const g={};CLUBS.forEach((c,i)=>{const r=room(c);if(r.x==null)return;(g[r.key]=g[r.key]||{r,list:[]}).list.push(i)});
   Object.values(g).forEach(({r,list})=>fp.insertAdjacentHTML("beforeend",`<button class="fpin${r.key===focusKey?" focus":""}" style="left:${r.x}%;top:${r.y}%" data-room="${esc(r.key)}" aria-label="${esc(r.label)} 동아리 ${list.length}개">${list.length}</button>`));
@@ -384,9 +572,9 @@ function setZoom(i,center){
   requestAnimationFrame(()=>{pan.scrollLeft=cx*fp.offsetWidth-pan.clientWidth/2;pan.scrollTop=cy*fp.offsetHeight-pan.clientHeight/2});
 }
 $("#zin").onclick=()=>setZoom(ZI+1);$("#zout").onclick=()=>setZoom(ZI-1);
-$("#fclose").onclick=()=>{$("#fsheet").classList.remove("on");if(!$("#dsheet").classList.contains("on"))document.body.style.overflow=""};
+$("#fclose").onclick=()=>{if(OPENED&&location.hash==="#plan")history.back();else{hidePlan();if(location.hash==="#plan")location.hash=LAST}};
 $("#fplan").addEventListener("click",e=>{const p=e.target.closest(".fpin");if(!p)return;const k=p.dataset.room;const list=CLUBS.map((c,i)=>[c,i]).filter(([c])=>room(c).key===k);
-  if(list.length===1)location.hash="club-"+list[0][1];else openPlace(k,list)});
+  if(list.length===1)location.hash="club-"+cid(list[0][0]);else openPlace(k,list)});
 
 /* 상세 */
 let PHOTOS={},PHOTO_AT=0,OPENED=false,CUR=-1;
@@ -406,16 +594,17 @@ function photosHtml(c){
 function openDetail(i){
   const c=CLUBS[i];if(!c)return;CUR=i;const r=room(c);$("#dstar").style.visibility="";$("#fsheet").style.zIndex="";
   $("#dtitle").textContent=c.name;$("#dstar").setAttribute("aria-pressed",FAV.has(c.name));
-  $("#dbody").innerHTML=`<div class="dhead"><div class="club">${esc(c.name)}</div><h2>${esc(c.title||c.name)}</h2>${tags(c)}${c.short?`<p class="lead">${esc(c.short)}</p>`:""}</div>
-  <div class="facts"><div><span>시간</span><b>${esc(c.per)}</b><br>${esc(ptime(c.per))}</div><div><span>담당 교사</span><b>${esc(c.teacher||"-")}</b></div><div class="wide"><span>장소</span><b>${esc(whereTxt(r)||c.place)}</b>${r.note?` <span style="display:inline">(${esc(r.note)})</span>`:""}</div></div>
-  ${mini(r)}<p class="where muted">${r.x!=null?"층별안내도에서 주황색 점이 활동 장소예요.":"본교 안내도에서 주황색 점이 건물 위치예요."+(r.f?` 건물 ${esc(r.f)}로 가세요.`:"")}</p>
-  <div class="dact">${r.x!=null?`<button class="btn" id="dplan">층별안내도 크게 보기</button>`:""}<button class="btn" id="dfav">${FAV.has(c.name)?"찜 해제":"찜하기"}</button></div>
+  const same=!c.short||norm(c.short)===norm(c.title);
+  $("#dbody").innerHTML=`<div class="dhead"><div class="club">${esc(c.name)}</div><h2>${esc(c.title||c.name)}</h2>${tags(c)}${same?"":`<p class="lead">${esc(c.short)}</p>`}</div>
+  <div class="dplace"><span class="lbl">장소</span><b>${esc(whereTxt(r)||c.place)}</b>${r.note?`<small>${esc(r.note)}</small>`:""}</div>
+  <div class="dwhen"><span class="lbl">시간</span><b>${esc(c.per)}</b><span>${esc(ptime(c.per))}</span></div>
+  ${c.how?`<div class="howbig"><span class="lbl">참여 방법 · 주의</span><p>${esc(c.how)}</p></div>`:""}
+  <div class="dmap">${mini(r)}<p class="where muted">${r.x!=null?"층별안내도에서 주황색 동그라미가 활동 장소예요.":"본교 안내도에서 주황색 동그라미가 건물 위치예요."+(r.f?` 건물 ${esc(r.f)}로 가세요.`:"")}</p>${r.x!=null?`<button class="btn" id="dplan">층별안내도 크게 보기</button>`:""}</div>
   ${c.desc?`<div class="dsec"><h3>무엇을 하나요</h3><p>${esc(c.desc)}</p></div>`:""}
-  ${c.how?`<div class="dsec"><h3>참여 방법 · 주의사항</h3><div class="how">${esc(c.how)}</div></div>`:""}
+  ${c.teacher?`<p class="teacher muted">담당 교사 ${esc(c.teacher)}</p>`:""}
   <div class="dsec"><h3>학생들이 찍은 사진</h3><div id="dph">${photosHtml(c)}</div></div>`;
   const ds=$("#dsheet");ds.classList.add("on");ds.scrollTop=0;document.body.style.overflow="hidden";
   const dp=$("#dplan");if(dp)dp.onclick=()=>openPlan(r.key);
-  $("#dfav").onclick=()=>{toggleFav(c.name);openDetail(i)};
   if(CONFIG.photoCsv&&Date.now()-PHOTO_AT>60000)loadPhotos().then(()=>{if(CUR===i){const d=$("#dph");if(d)d.innerHTML=photosHtml(c)}});
 }
 function openPlace(k,list){
@@ -425,57 +614,68 @@ function openPlace(k,list){
 }
 function closeDetail(){$("#dsheet").classList.remove("on");$("#dstar").style.visibility="";CUR=-1;if(!$("#fsheet").classList.contains("on"))document.body.style.overflow=""}
 $("#dclose").onclick=()=>{if(location.hash.startsWith("#club-")){if(OPENED)history.back();else location.hash=LAST}else closeDetail()};
-$("#dstar").onclick=()=>{if(CUR>=0){toggleFav(CLUBS[CUR].name);openDetail(CUR)}};
-$("#dbody").addEventListener("click",e=>{const b=e.target.closest("[data-img]");if(b){const lb=$("#lb");lb.querySelector("img").src=b.dataset.img;lb.classList.add("on")}});
-$("#lb").onclick=e=>{if(e.target.tagName!=="IMG")$("#lb").classList.remove("on")};
+$("#dstar").onclick=()=>{if(CUR>=0){const st=$("#dsheet").scrollTop;toggleFav(CLUBS[CUR].name);openDetail(CUR);$("#dsheet").scrollTop=st}};
+$("#dbody").addEventListener("click",e=>{const b=e.target.closest("[data-img]");if(b){const lb=$("#lb");lb.querySelector("img").src=b.dataset.img;lb.classList.add("on");location.hash="photo"}});
+$("#lb").onclick=e=>{if(e.target.tagName==="IMG")return;if(location.hash==="#photo"&&OPENED)history.back();else $("#lb").classList.remove("on")};
 
 /* 주요 행사 */
 function renderMajor(){
-  const card=([c,i])=>{const r=room(c);return`<article class="mcard${c.type.includes("대회")?" contest":""}"><div class="club">${esc(c.name)}</div><h3>${esc(c.title)}</h3>${tags(c)}<div class="meta" style="margin-top:8px"><span><b>${esc(c.per)}</b> ${esc(ptime(c.per))}</span><span>${esc(whereTxt(r))}</span></div>${c.desc?`<p>${esc(c.desc)}</p>`:""}${c.how?`<div class="how"><b>참여</b> ${esc(c.how)}</div>`:""}<button class="btn" data-i="${i}">위치·자세히 보기</button></article>`};
+  const joint=c=>CLUBS.some(o=>o!==c&&o.title===c.title&&room(o).key===room(c).key);
+  const card=([c,i])=>{const r=room(c);return`<article class="mcard${c.type.includes("대회")?" contest":""}"><div class="club">${esc(c.name)}</div><h3>${esc(c.title)}</h3><div class="meta">${tags(c)}${joint(c)?` <span class="tag joint">합동 대회</span>`:""}</div><div class="meta" style="margin-top:8px">${perChip(c)}</div><div class="loc">${PIN}${esc(whereTxt(r)||c.place)}</div>${c.desc?`<p>${esc(c.desc)}</p>`:""}${c.how?`<div class="how"><b>참여</b> ${esc(c.how)}</div>`:""}<button class="btn" data-i="${i}">위치·자세히 보기</button></article>`};
   const sortP=a=>a.sort((x,y)=>(span(x[0].per)||[9])[0]-(span(y[0].per)||[9])[0]||x[0].name.localeCompare(y[0].name,"ko"));
   const all=CLUBS.map((c,i)=>[c,i]);
   const con=sortP(all.filter(([c])=>c.type.includes("대회"))),oth=sortP(all.filter(([c])=>c.major&&!c.type.includes("대회")));
-  $("#contests").innerHTML=`<div class="mgroup"><h2>기능경진대회 ${con.length}개</h2><p class="muted">전공 실력을 겨루는 대회예요. 작업 구역 밖에서 응원해 주세요.</p>${con.map(card).join("")||`<p class="empty">경진대회가 없어요.</p>`}</div>`;
+  $("#contests").innerHTML=`<div class="mgroup"><h2>경진대회 ${con.length}개</h2><p class="muted">전공 실력을 겨루는 대회예요. 대부분은 관람만 할 수 있고, <b>직접 참가</b> 표시가 있는 대회는 참가 신청을 받아요. 관람할 때는 작업 구역 밖에서 응원해 주세요.</p>${con.map(card).join("")||`<p class="empty">경진대회가 없어요.</p>`}</div>`;
   $("#majors").innerHTML=`<div class="mgroup"><h2>놓치면 아쉬운 행사</h2><p class="muted">선생님들이 고른 인기 체험·전시예요.</p>${oth.map(card).join("")||`<p class="empty">주요 행사로 표시된 동아리가 없어요.</p>`}</div>`;
 }
 /* 일정·찜 */
 function renderSchedule(){
   $("#n2").textContent=CLUBS.filter(c=>inP(c,2)).length+"개 동아리 운영";
   $("#n3").textContent=CLUBS.filter(c=>inP(c,3)).length+"개 동아리 운영";
-  const fav=CLUBS.map((c,i)=>[c,i]).filter(([c])=>FAV.has(c.name));
-  if(!fav.length){$("#favs").innerHTML=`<p class="empty">동아리 목록에서 별을 눌러 보고 싶은 동아리를 찜해 보세요.</p>`;return}
-  $("#favs").innerHTML=[[2,"2교시 · 10:00–10:50"],[3,"3교시 · 11:00–11:50"]].map(([k,l])=>{const a=fav.filter(([c])=>inP(c,k));return`<div class="favh"><h3>${l}</h3><span class="muted" style="font-size:14px">${a.length}곳</span></div><ul class="list">${a.map(([c,i])=>row(c,i)).join("")||`<li class="empty" style="padding:12px">찜한 동아리가 없어요.</li>`}</ul>`}).join("");
+  const fav=CLUBS.map((c,i)=>[c,i]).filter(([c])=>FAV.has(c.name)).sort((a,b)=>byPlace(a[0],b[0]));
+  if(!fav.length){$("#favs").innerHTML=`<p class="empty">동아리 목록에서 ☆를 눌러 보고 싶은 곳을 모아 두세요.</p>`;return}
+  $("#favs").innerHTML=(fav.some(([c])=>{const x=span(c.per);return x&&x[0]<x[1]})?`<p class="favnote muted">2~3교시 내내 하는 동아리는 두 시간대에 모두 보여요.</p>`:"")+[[2,"2교시 · 10:00–10:50"],[3,"3교시 · 11:00–11:50"]].map(([k,l])=>{const a=fav.filter(([c])=>inP(c,k));return`<div class="favh"><h3>${l}</h3><span class="muted" style="font-size:14px">${a.length}곳</span></div><ul class="list">${a.map(([c,i])=>row(c,i)).join("")||`<li class="empty" style="padding:12px">찜한 동아리가 없어요.</li>`}</ul>`}).join("");
 }
 
 function renderAll(){
+  NOWKEY=renderNow();
   const n=k=>CLUBS.filter(c=>c.type.includes(k)).length;
   $("#stat").textContent=`${CLUBS.length}개 동아리 · 체험 ${n("체험")} · 전시 ${n("전시")} · 대회 ${n("대회")}`;
-  $("#h1s").textContent=`${CLUBS.length}개 동아리 찾아보기`;$("#h3s").textContent=`대회 ${n("대회")}개`;$("#h5s").textContent=`체험·전시 ${CLUBS.filter(c=>c.major&&!c.type.includes("대회")).length}개`;$("#h4s").textContent=FAV.size?`찜한 동아리 ${CLUBS.filter(c=>FAV.has(c.name)).length}곳`:"하루 일정과 내 찜";
+  $("#h1s").textContent=`${CLUBS.length}개 동아리 찾아보기`;$("#h3s").textContent=`대회 ${n("대회")}개`;$("#h5s").textContent=`체험·전시 ${CLUBS.filter(c=>c.major&&!c.type.includes("대회")).length}개`;$("#h4s").textContent=FAV.size?`찜한 동아리 ${CLUBS.filter(c=>FAV.has(c.name)).length}곳`:"내 찜과 하루 일정";
   renderList();renderMap();renderMajor();renderSchedule();
   if(CUR>=0&&$("#dsheet").classList.contains("on"))$("#dstar").setAttribute("aria-pressed",FAV.has(CLUBS[CUR].name));
 }
 
 /* 화면 이동 */
-const TABS=["home","clubs","map","contest","major","schedule"];const TNAME={clubs:"동아리 목록",map:"학교 지도",contest:"경진대회",major:"주요 행사",schedule:"일정·찜"};let LAST="home";
+const TABS=["home","clubs","map","contest","major","schedule"];const TNAME={clubs:"동아리 목록",map:"학교 지도",contest:"경진대회",major:"주요 행사",schedule:"찜·일정"};let LAST="home",PREV="";
 function route(){
-  const h=location.hash.slice(1);const m=h.match(/^club-(\d+)$/);
-  if(m){openDetail(+m[1]);return}
-  const t=TABS.includes(h)?h:LAST;if(t!==LAST){$("#fsheet").classList.remove("on");window.scrollTo(0,0)}closeDetail();LAST=t;
+  const h=location.hash.slice(1);if(h!=="photo")$("#lb").classList.remove("on");
+  if(h==="photo")return;
+  if(h==="plan"){closeDetail();showPlan(PLANFOCUS);return}
+  const m=h.match(/^club-([a-z0-9]+)$/);
+  if(m){const i=idxOf(m[1]);if(i<0){location.replace("#"+LAST);return}
+    if($("#fsheet").classList.contains("on")&&PLANFROM==="#"+h)hidePlan();
+    if(!(CUR===i&&$("#dsheet").classList.contains("on")))openDetail(i);return}
+  const t=h===""?"home":TABS.includes(h)?h:LAST;hidePlan();if(t!==LAST)window.scrollTo(0,0);closeDetail();LAST=t;
   document.body.classList.toggle("home",t==="home");if(TNAME[t])$("#subt").textContent=TNAME[t];
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));
+  document.querySelectorAll(".view").forEach(v=>{const on=v.id==="v-"+t;if(on&&(!v.classList.contains("on")||t!==PREV)){v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");setTimeout(()=>v.classList.remove("enter"),900)}v.classList.toggle("on",on)});PREV=t;
   document.querySelectorAll(".tabs button").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
 }
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;if(location.hash==="#"+b.dataset.tab){window.scrollTo({top:0})}else{location.hash=b.dataset.tab;window.scrollTo({top:0})}});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;SFX.shift();if(location.hash==="#"+b.dataset.tab){window.scrollTo({top:0})}else{location.hash=b.dataset.tab;window.scrollTo({top:0})}});
 window.addEventListener("hashchange",()=>{OPENED=true;route()});
 
 /* 구글 시트 불러오기 */
 function parseCSV(t){const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==","){r.push(f);f=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(f);R.push(r);r=[];f=""}else f+=ch}if(f||r.length){r.push(f);R.push(r)}return R}
+let SIG="";
 async function loadSheet(){
   if(!CONFIG.sheetCsv)return;
   try{const t=await(await fetch(CONFIG.sheetCsv,{cache:"no-store"})).text();const rows=parseCSV(t);const h=rows[0].map(s=>s.trim());
     const ix=COLS.map(k=>h.findIndex(x=>x.startsWith(k)));if(ix[0]<0)throw 0;
     const list=rows.slice(1).map(r=>toClub(ix.map(j=>j<0?"":(r[j]||"").trim()))).filter(c=>c.name);
-    if(!list.length)throw 0;CLUBS=list;renderAll();if(location.hash.startsWith("#club-"))route();
+    if(!list.length)throw 0;const sig=JSON.stringify(list);
+    if(sig!==SIG){SIG=sig;const id=CUR>=0?cid(CLUBS[CUR]):null;CLUBS=list;renderAll();
+      if(id&&$("#dsheet").classList.contains("on")){const i=idxOf(id),ds=$("#dsheet"),st=ds.scrollTop,z=$("#fsheet").style.zIndex;if(i>=0){openDetail(i);ds.scrollTop=st;$("#fsheet").style.zIndex=z}}
+      else if(location.hash.startsWith("#club-"))route()}
     const d=new Date();$("#sync").textContent=`최신 목록 · ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")} 기준`;
   }catch(e){$("#sync").textContent="인터넷 연결이 불안정해 저장된 목록을 보여 주고 있어요."}
 }
@@ -487,7 +687,38 @@ async function loadPhotos(){
     PHOTOS=P}catch(e){}
 }
 
-renderAll();route();loadSheet();loadPhotos();setInterval(()=>{loadSheet();loadPhotos()},120000);
+/* 효과음 (Web Audio로 직접 합성: 파일 없음) */
+const SFX=(()=>{let ctx=null,noise=null,on=true;try{on=localStorage.getItem("gasc-sound")!=="off"}catch(e){}
+  function ac(){if(!on)return null;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==="suspended")ctx.resume();return ctx}catch(e){return null}}
+  function nbuf(c){if(!noise){noise=c.createBuffer(1,c.sampleRate*.5,c.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return noise}
+  function env(c,g,t,a,peak,hold,rel){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel)}
+  function rev(dur=.9,top=1){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain(),out=c.createGain();
+    o.type="sawtooth";o2.type="square";f.type="lowpass";f.Q.value=6;
+    [[o,1],[o2,.5]].forEach(([x,m])=>{x.frequency.setValueAtTime(48*m,t);x.frequency.exponentialRampToValueAtTime(150*top*m,t+dur*.42);x.frequency.exponentialRampToValueAtTime(90*m,t+dur*.6);x.frequency.exponentialRampToValueAtTime(175*top*m,t+dur*.85);x.frequency.exponentialRampToValueAtTime(60*m,t+dur)});
+    f.frequency.setValueAtTime(380,t);f.frequency.linearRampToValueAtTime(1500*top,t+dur*.42);f.frequency.linearRampToValueAtTime(900,t+dur*.6);f.frequency.linearRampToValueAtTime(1700*top,t+dur*.85);f.frequency.linearRampToValueAtTime(300,t+dur);
+    lfo.frequency.setValueAtTime(16,t);lfo.frequency.exponentialRampToValueAtTime(48,t+dur*.42);lfo.frequency.exponentialRampToValueAtTime(30,t+dur*.6);lfo.frequency.exponentialRampToValueAtTime(52,t+dur*.85);lg.gain.value=.5;g.gain.value=.5;
+    env(c,out,t,.04,.16,dur*.7,dur*.3);lfo.connect(lg);lg.connect(g.gain);o.connect(f);o2.connect(f);f.connect(g);g.connect(out);out.connect(c.destination);
+    [o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+  function shift(){const c=ac();if(!c)return;const t=c.currentTime,n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain(),o=c.createOscillator(),og=c.createGain();
+    n.buffer=nbuf(c);bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=1.2;env(c,g,t,.004,.09,.01,.05);n.connect(bp);bp.connect(g);g.connect(c.destination);n.start(t);n.stop(t+.1);
+    o.type="triangle";o.frequency.setValueAtTime(170,t+.025);o.frequency.exponentialRampToValueAtTime(80,t+.09);env(c,og,t+.025,.004,.14,.0,.07);o.connect(og);og.connect(c.destination);o.start(t+.02);o.stop(t+.14)}
+  function tick(){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(700,t+.05);env(c,g,t,.003,.06,0,.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08)}
+  function ping(){const c=ac();if(!c)return;const t=c.currentTime;[[880,0],[1318.5,.07]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;env(c,g,t+d,.005,.09,.02,.22);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.3)})}
+  function lights(){const c=ac();if(!c)return;const t=c.currentTime;[0,.16,.32,.6].forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=i<3?660:1320;env(c,g,t+d,.004,.06,i<3?.06:.16,.05);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.3)});setTimeout(()=>rev(.8,1.15),620)}
+  function set(v){on=v;try{localStorage.setItem("gasc-sound",v?"on":"off")}catch(e){}document.querySelectorAll(".snd").forEach(b=>b.setAttribute("aria-pressed",v))}
+  set(on);
+  return{rev,shift,tick,ping,lights,set,get on(){return on}};
+})();
+document.querySelectorAll(".snd").forEach(b=>b.addEventListener("click",()=>{SFX.set(!SFX.on);if(SFX.on)SFX.tick()}));
+/* 메뉴: 누르면 시동 소리 + 출발 모션 후 이동 */
+document.querySelector(".menu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();if(a.classList.contains("go"))return;
+  a.classList.contains("m3")?SFX.lights():a.classList.contains("m4")?SFX.shift():SFX.rev(.75);
+  a.classList.add("go");const h=a.getAttribute("href");const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(()=>{a.classList.remove("go");location.hash=h.slice(1)},fast?0:(a.classList.contains("m3")?700:300))});
+/* 자동차를 누르면 부릉! 하고 한 바퀴 */
+$("#carbtn").addEventListener("click",()=>{const b=$("#carbtn");if(b.classList.contains("zoom"))return;SFX.rev(1.5,1.2);b.classList.add("zoom");setTimeout(()=>b.classList.remove("zoom"),1600)});
+renderAll();route();loadSheet();setInterval(()=>{const k=nowState();const key=k.day+(k.phase||"")+(k.p||"")+k.days;if(key!==NOWKEY)renderAll();else renderNow()},30000);
+loadPhotos();setInterval(()=>{loadSheet();loadPhotos()},120000);
 }
 </script>
 </body>
