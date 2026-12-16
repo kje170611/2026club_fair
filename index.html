@@ -440,6 +440,15 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
 .tl li.now b::after{content:"지금";display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#fff;background:#0b8fb3;border-radius:6px;padding:0 6px;line-height:20px;vertical-align:2px}
 .favnote{font-size:13px;margin:6px 0 0}
 </style>
+<style>
+.upbtn{display:flex;align-items:center;justify-content:center;margin-top:12px;cursor:pointer;position:relative}
+.upbtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.upbtn.busy{opacity:.6;pointer-events:none}
+.upbtn:focus-within{outline:3px solid #0b8fb3;outline-offset:2px}
+.upmsg{font-size:15px;font-weight:700;color:light-dark(#05637d,#7fd0d6);margin:8px 0 0;min-height:1em}
+.upmsg:empty{display:none}
+.upnote{font-size:13px;margin:8px 0 0}
+</style>
 <script>
 {
 /* ===== 학교에서 설정할 곳 (GitHub에 올린 뒤 채우세요) =====
@@ -447,8 +456,10 @@ body.home{padding-bottom:env(safe-area-inset-bottom)}
    formUrl   : 사진 올리기 구글 폼의 응답 주소 (…/viewform 로 끝나는 주소)
    formEntry : 폼의 '동아리명' 질문 번호 (미리 채워진 링크에서 entry.숫자 부분, 예: entry.123456789)
    photoCsv  : 사진 폼 응답 시트를 CSV로 웹에 게시한 주소
+   supabaseUrl / supabaseKey : Supabase 프로젝트 주소와 Publishable 키(공개용 키). 채우면 로그인 없이 사진을 받고,
+                               연결에 실패하면 자동으로 위의 구글 폼 방식으로 돌아갑니다.
    비워 두면 아래에 저장된 목록을 그대로 보여 줍니다. */
-const CONFIG = { sheetCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=477557726&single=true&output=csv', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSdDWsTNZ2aBSM7ElIEvM-smz0fnY2flW7QZrCw9p88yGnrjVQ/viewform', formEntry:'entry.456613946', photoCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=536825964&single=true&output=csv' };
+const CONFIG = { sheetCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=477557726&single=true&output=csv', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSdDWsTNZ2aBSM7ElIEvM-smz0fnY2flW7QZrCw9p88yGnrjVQ/viewform', formEntry:'entry.456613946', photoCsv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQb5fsB9YBlB-G7WRGuO4sFXNsN5TUvUTRkpcqur0METGMr4a5HF5SUmkOujp-aCO_fu52BrrYd0EE4/pub?gid=536825964&single=true&output=csv', supabaseUrl:'https://hcicgvmwkzpqmcsunokc.supabase.co', supabaseKey:'sb_publishable_Epmyte6uXh4M2kPxtja_Vw_b0SdRh1D' };
 
 const COLS=["동아리명","발표 주제","유형","장소","교시","주요","한 줄","자세한","참여 방법","담당","참가"];
 let CLUBS=[["건축구조연구반","건축모형 전시","전시","1-8","2교시","","피사의 사탑과 두바이 타워 모형으로 보는 건축 구조","피사의 사탑 모형으로 기울어진 탑이 쓰러지지 않는 무게중심의 원리를, 두바이 타워 모형으로 초고층 빌딩이 바람을 버티는 '버트레스 코어' 구조를 보여 줍니다.","자유 관람","이규복"],["공학리더반","탐구보고서 제작 결과물 영상 상영","발표","바로누리실","2교시","","한 해 동안의 공학 탐구 결과를 영상으로 상영","학생들이 쓴 탐구보고서를 바탕으로 주제 선정부터 실험·분석, 결론까지 담은 영상을 상영하고 학생이 직접 해설합니다. 도입 → 영상 상영과 해설 → 질의응답 순서로 50분 동안 진행해요.","좌석에 앉아 관람, 질의응답 시간에 자유롭게 질문","이소연, 허영주"],["발명기업가반","나만의 시제품 제작하기","체험","과학실험실1","2교시","","열전사로 나만의 이름표(네임택) 만들기","미리 잘라 둔 열전사지 글자 조각을 골라 직접 배치한 뒤, 열압착기로 눌러 붙여 나만의 네임택을 바로 완성하는 시제품 제작 체험입니다.","열압착기는 뜨거우니 동아리 학생 안내에 따라 사용","김대훈"],["교통사고사례연구반","운전면허 필기 모의 체험","체험","1-1","2교시","","실제 시험처럼 풀어 보는 운전면허 필기 모의고사","실제 시험과 같은 환경에서 운전면허 필기 모의고사를 풀어 보며 신호 체계, 도로 표지판, 어린이 보호구역 준수 사항 같은 핵심 교통법규를 익힙니다.","자유 참여","장민식"],["뉴미디어창작반","2026 뉴미디어창작반 제작 영상 발표","전시","뉴미디어창작실","2교시","","팀별로 만든 영상 작품 상영과 제작 뒷이야기","팀별로 기획 의도를 소개하고 완성 영상을 상영한 뒤 제작 비하인드와 편집 포인트를 나눕니다. 마지막에는 포스트잇으로 인상 깊은 연출과 아이디어를 주고받는 피드백 시간이 있어요.","관람 후 포스트잇·피드백 시트로 의견 남기기","김재혁"],["독서문화탐구반","추천 도서 전시 / 독서 굿즈 만들기 체험","전시·체험","도서실","2교시","","추천 도서 전시와 북 스퀴시 만들기","친구들의 관심사를 바탕으로 고른 추천 도서와 올해 '우리 학교의 책' 『아몬드』 관련 도서를 전시하고, 북 스퀴시 만들기 체험을 운영합니다.","전시는 자유 관람, 북 스퀴시 만들기는 현장 참여","한다솜"],["또래상담반","힐링부스 체험","체험","Wee클래스","2교시","","표정과 몸짓으로 감정 맞히기, 힐링부스","두 사람이 짝을 지어 한 명은 감정 카드의 감정을 말없이 표정과 몸짓으로 표현하고, 다른 한 명이 제한 시간 안에 맞히는 스피드 게임입니다. 함께 웃으며 스트레스를 풀 수 있어요.","2인 1조로 참여","김혜진"],["미래모빌리티서포터즈반","포트폴리오 전시","전시","응용프로그래밍실2","2교시","","한 해 활동을 담은 포트폴리오 전시","동아리 활동과 개인별 학습 과정, 주요 성과를 정리한 포트폴리오를 전시합니다.","자유 관람","홍정순"],["방송반","방송 기자재를 활용한 방송 제작","전시·발표","방송실","2~3교시","","방송 장비 전시와 사용법 안내, 발표회 현장 촬영","방송실에 방송 기자재를 전시하고 찾아온 학생에게 사용법을 알려 줍니다. 촬영 장비로 다른 동아리의 발표와 전시를 촬영하며 교내를 돌아다녀요.","방송실 방문 시 장비 설명을 들을 수 있음","강유진"],["산업기술동향연구반","산업기술동향연구","전시","2-1","3교시","","연구한 산업 기술과 미래 유망 기술 전시","동아리 시간에 연구한 기술들을 정리해 전시하고, 기술력이 좋은 기업과 앞으로 더 발전할 기술에 대해 이야기를 나눕니다.","자유 관람","구혜림"],["세계문화탐구반","세계 다양한 문화별 특징","전시","1-5","2~3교시","","나라별 문화 조사 보고서와 세계 문화유산 모형","학생마다 관심 있는 나라의 문화를 조사한 보고서를 전시하고, 세계 문화유산 모형을 직접 만들어 함께 전시합니다.","자유 관람","나윤정"],["수학사고확장반","데스모스를 활용한 수학 퀴즈 체험 / 명제 젠가","체험","도서실","3교시","","데스모스 수학 방탈출과 명제 젠가","휴대폰이나 태블릿으로 데스모스 수학 방탈출(도형, 소인수분해, 유리수와 정수, 집합)에 도전하고, 명제의 참·거짓을 따지는 수학 젠가 보드게임을 합니다.","방탈출은 개인 휴대폰 사용 가능","이효정"],["스포츠영어콘텐츠분석반","해외 유명 축구선수 영문 프로필 및 전술 분석 전시","전시","2-5","2교시","","해외 축구 스타의 영문 프로필과 전술 분석","부원별 최애 해외 축구 선수의 영문 인포그래픽 포스터와 포지션·전술 강점·시그니처 플레이를 정리한 분석 보드를 전시합니다. 가장 인상 깊은 선수에게 스티커를 붙이는 투표 보드도 있어요.","'나의 최애 월드클래스' 스티커 투표 참여","심윤희"],["아트모티브반","환경 개선 벽화작업","전시","본관 1층 벽화","2교시","","학교 벽을 새로 바꾼 벽화 작품 감상","노후된 벽을 학교 설립 연도에 나온 포니와 교목·교화·교조로 꾸민 벽화를 감상하고, 처음 벽 사진과 비교하며 제작 과정 설명을 듣습니다.","선착순 10명 벽화 배경 셀카 촬영","조윤국"],["업사이클링 스티치반","생활 속 업사이클링 제품 전시","전시","1-4","2교시","","버려지는 물건으로 만든 업사이클링 제품","커피박 화분, 이면지 포스트잇, 열매 수세미와 플라스틱 컵으로 만든 보관함, 급식 쌀포대 에코백 등 생활 속 업사이클링 제품을 전시합니다.","관람 학생에게 이면지 포스트잇 배부","이혜진"],["역사탐구프로젝트반","활동 내용 전시 및 역사 퀴즈","전시·체험","1-2","2교시","","한 해 활동 전시와 상품이 걸린 역사 퀴즈","나라를 사랑하는 마음을 담은 한 해 활동을 칠판에 전시하고, 역사 퀴즈를 진행합니다. 뽑기판으로 참여한 모든 학생에게 상품을 줘요.","퀴즈 참여 시 뽑기판으로 상품 지급","김혜지"],["유네스코 인권연구반","기술과 인권의 만남, 지속가능한 미래를 그리다","전시·체험","1-6","2~3교시","","기술과 인권의 만남, 지속가능한 미래 전시","기술과 이동의 인권, 기후 정의와 순환경제, 차별 없는 일터와 학교를 주제로 한 3개 전시관을 둘러본 뒤, 참여존에서 혐오 표현 바꾸기 보드와 트롤리 딜레마·AI 윤리 스티커 투표에 참여합니다.","참여존에서 스티커 투표와 언어 순화 보드 참여","한성화"],["응급처치반","내 몸 알기(바이탈 체험)","체험","보건실","2교시","","내 몸 알기, 혈압 재기 체험","훈련된 응급처치반 학생들이 희망하는 학생의 혈압을 재어 줍니다. 정상 범위를 벗어나면 보건 선생님과 건강 상담을 안내해요.","희망자 누구나, 전 학년 참여 가능","강지연"],["인공지능자율주행연구반","1000원으로 사랑나눔 LEVEL5 팝콘 행사","전시·판매","신관 현관 로비","1~3교시","O","1,000원 사랑나눔 팝콘, 수익금 전액 기부","팝콘을 1개에 1,000원에 판매하고, 판매 수익은 굿네이버스에 기부합니다. 동아리 학생들이 교대로 운영해요.","팝콘 1개 1,000원 (현금 준비)","김상현"],["인문사회독서반","소장도서 전시","전시","1-3","2교시","","활동 때 읽은 소장 도서 전시","인문사회독서반 활동에서 함께 읽은 소장 도서를 한 시간 동안 전시합니다.","자유 관람","장재윤"],["자동차 모형 창작반","나만의 머신으로 트랙을 질주하라!","전시·체험","2-3","2~3교시","","나만의 머신으로 트랙을 질주하라!","부원들이 직접 설계하고 튜닝한 모형 자동차의 주행 기록을 재고 토너먼트 경기를 펼칩니다. 공기역학, 기어비, 무게중심 같은 원리가 실제로 어떻게 작용하는지 볼 수 있어요.","트랙 주행 기록 측정과 토너먼트 관람","한건희"],["자동차덴트반","자동차덴트 기능경진대회","대회","미래자동차2관","2~3교시","O","차량 패널 덴트 복원 기능경진대회","펀치로 일부러 찌그러뜨린 차량 패널 한 곳을 글루덴트와 덴트로드로 15분 안에 복원하는 대회입니다. 복원 상태를 점수로 매겨 시상해요.","제한시간 15분, 작업 공간에 들어가지 말고 관람","강한수"],["자동차동역학시뮬레이션연구반","심레이싱 체험","체험","미래자동차5관 AR·VR실","2교시","O","레이싱 시뮬레이터로 즐기는 심레이싱","레이싱 휠과 페달로 이루어진 시뮬레이터로 가상 서킷을 직접 달려 봅니다. 랩타임을 재서 기록을 비교하고, 조향·가속·제동·코너링 원리도 쉽게 설명해 줘요.","참가자별 랩타임 측정, 기록 도전 가능","이정호"],["자동차디테일링심화반","자동차디테일링 기능경진대회","대회","드림센터 2층 전기차실습실","2교시","O","자동차 후드 광택 기능경진대회","차량 후드를 탈지·건조한 뒤 콤파운드와 광택기로 연마하고 왁스로 마무리하는 대회입니다. 광택 상태가 가장 좋은 학생에게 상을 줘요.","광택기 작업 중에는 거리를 두고 관람","고훈국"],["자동차전기전자실무반","전자(사이렌, 깜빡이) 발표 대회","발표","미래자동차1관 전기실습실","2~3교시","","전자 사이렌·깜빡이 회로 만들기 발표","전자 사이렌 회로와 전자 깜빡이 회로의 원리를 이해하고 직접 만든 뒤, 회로가 제대로 작동하는지 시험합니다.","자유 관람","이규한"],["자동차정비실무반","자동차 경정비 기술 경진대회","대회","미래자동차1관 1층 실습실","2교시","O","자동차 경정비 기술 경진대회","팀을 나눠 경정비 항목 5가지를 수행하고, 정비 정확도와 시간을 체크리스트로 평가해 가장 높은 점수의 팀이 이깁니다. 카테크니션반과 같은 장소에서 진행해요.","작업 구역 밖에서 관람","김자온"],["자동차정비전공심화반","자동차 전장 회로 구성 체험","체험","미래자동차3관 1층 실습실","2~3교시","","전조등·방향지시등 전장 회로 만들기","배터리, 퓨즈, 릴레이, 스위치의 역할을 배우고 전조등과 방향지시등 회로를 직접 구성해 봅니다. 회로시험기로 전압과 저항을 재고 고장 진단 시연도 볼 수 있어요. 2교시는 성과 전시와 체험, 3교시는 시연과 체험입니다.","체험 전 안전교육을 받은 뒤 참여","이건주"],["자동차차체수리전공심화반","용접 경진대회","대회","차체수리실습실","2~3교시","O","용접 경진대회","주어진 모재로 지도 교사의 작업 지침에 따라 용접을 하고, 차체수리 기능사 채점 기준으로 순위를 정합니다.","용접 불꽃이 튀니 안전 거리 유지","이헌태"],["자동차튜닝연구반","자동차 랩핑 기능경진대회","대회","미래자동차5관 틴팅실","2~3교시","O","사이드미러 랩핑 기능경진대회","똑같은 사이드미러 커버에 50×50cm 필름 한 장으로 30분 안에 랩핑 시공을 하는 대회입니다. 밀착도와 마감 완성도 등 100점 만점으로 심사하고 참가자의 20% 이내를 시상해요.","재학생 희망자 15명 선착순 접수, 보안경·베임방지장갑 착용 필수","국중식"],["자동차페인팅전공심화반","퍼티작업 경진대회","대회","미래자동차2관","2~3교시","O","퍼티 작업 경진대회","퍼티 도포, 성형, 면 다듬기 등 도장 작업의 기초 과정을 수행하고 정확도, 표면 평활도, 작업 시간으로 평가합니다. 대회 뒤에는 참가자별 결과와 우수 사례를 나눠요.","작업 구역 밖에서 관람","김건영"],["자율주행자동차연구반","1/5 자율주행자동차 시연","전시","미래자동차5관 자율주행실습실","2교시","O","1/5 크기 자율주행자동차 트랙 주행 시연","유아 전동차를 개조해 만든 1/5 크기 자율주행자동차를 전시하고, AI로 도로 상황을 학습한 차가 실습실 트랙을 스스로 달리는 시연을 합니다. 성균관대 자율주행 대회 참가 영상도 상영해요.","트랙 밖에서 관람","전병두"],["전기기능실무반","시퀀스 제어","전시","미래자동차1관 3층 실습실","3교시","","순서대로 움직이는 시퀀스 제어 작품 전시","미리 정한 순서와 시간에 따라 단계별로 작동하는 시퀀스 제어 시스템 작품을 전시합니다.","자유 관람","강영준"],["전기자동차탐구반","전기자동차 체험","체험","드림센터 2층 전기차실습실","2교시","O","아이오닉5·EV9·BMW X1 전기차 체험","드림센터 2층에서 아이오닉5, EV9, BMW X1의 전기차 시스템을 직접 살펴보고 체험합니다.","2교시에만 운영","정용인"],["전략사고수학반","원주율 3.14와 관련된 간단 수학 게임","체험","2-4","3교시","","원주율 3.14로 즐기는 수학 게임","타이머 3.14초 맞히기, 책을 펼쳐 314쪽에 가깝게 펴기, 주사위로 3·1·4 만들기, 완벽한 원 그리기 게임을 합니다. 원 그리기 1~5등에게는 선물을 줘요.","게임마다 1~3명 참여, 원 그리기 상위 5명 선물","김주은"],["정보기술전공심화반","프로그램 전시","전시","IT영재기능반실","2교시","","짧은 시간에 개발한 프로그램 결과물 전시","동아리 학생들이 단시간에 개발한 프로그램 결과물을 전시하고 안내합니다.","자유 관람","박윤미"],["카뷰티반","자동차카뷰티 기능경진대회","대회","미래자동차2관 도장실습실","2~3교시","O","차량 패널 손상 복원 기능경진대회","차량 패널의 손상 부위를 확인하고 퍼티 도포, 건조, 연마로 복원하는 대회입니다. 가장 평평하게 복원한 학생에게 상을 줘요.","작업 구역 밖에서 관람","최준석"],["카썸플레이스반·바리스타반","드립커피 시음회","체험","교직원식당 앞 복도","3교시","","핸드드립 커피 시음회","드립백을 만드는 과정과 핸드드립 추출 과정을 시연하고, 직접 내린 커피를 시음합니다. 원두 산지별로 향미를 비교해 볼 수도 있어요.","시음 후 쓰레기는 지정된 통에, 학생 안내에 따라 줄 서기","류서진, 양보영, 이로사"],["카테크니션반","자동차 경정비 기술 경진대회","대회","미래자동차1관 1층 실습실","2교시","O","자동차 경정비 기술 경진대회","팀을 나눠 경정비 항목 5가지를 수행하고, 정비 정확도와 시간을 체크리스트로 평가해 가장 높은 점수의 팀이 이깁니다. 자동차정비실무반과 같은 장소에서 진행해요.","작업 구역 밖에서 관람","이주학"],["코딩드론반","드론 날리기 체험","체험","미래자동차5관 3층","3교시","","드론 조종과 비행 체험","코드론 EDU와 코드론 MINI로 드론의 구조와 센서 원리를 배우고, 조종·비행·착륙을 직접 해 봅니다.","동아리 학생의 설명을 들은 뒤 비행","성기오"],["탄소중립연구반","태양열 전지 체험","체험","미래자동차3관 실습실(학생부 뒤)","2교시","","태양열 전지 충전 체험","태양열 전지 충전 시스템의 원리와 사용 방법을 설명하고 직접 체험해 봅니다.","자유 참여","주민수"],["피지컬 컴퓨팅 연구반","미래를 그리는 알고리즘 대회","대회","응용프로그래밍실3","3교시","O","미래를 그리는 알고리즘 대회","대회 주제가 주어지면 준비된 도구로 나만의 아이디어를 담은 알고리즘 과제를 만들어 제출합니다.","현장에서 주제를 받고 과제 제출","이재영"],["한문자격증반","협동 한자쓰기 체험","체험","도제프로젝트실","3교시","","줄을 함께 잡고 쓰는 협동 한자 쓰기","여러 사람이 각기 다른 줄을 잡고 함께 붓을 움직여 自動車(자동차) 같은 한자를 씁니다. 획수가 적은 글자부터 점점 많은 글자로 도전하고, 우리나라에서 획수가 가장 많은 한자도 찾아봐요.","여럿이 함께 참여","채은희"]];
@@ -584,12 +595,48 @@ function mini(r){
   const p=BLD[r.b];
   return`<div class="campus"><img src="campus.jpg" alt="본교 안내도에서 ${esc(r.b)} 위치" width="797" height="440">${p?`<span class="pin pulse" style="left:${p[0]}%;top:${p[1]}%"></span>`:""}</div>`;
 }
+/* 사진: Supabase (로그인 없이 올리기) */
+let SBOK=null;
+const SB=()=>CONFIG.supabaseUrl&&CONFIG.supabaseKey?{u:CONFIG.supabaseUrl.replace(/\/+$/,""),k:CONFIG.supabaseKey}:null;
+const useSB=()=>!!SB()&&SBOK!==false;
+function sbH(x){const k=CONFIG.supabaseKey,h=Object.assign({apikey:k},x||{});if(!k.startsWith("sb_"))h.Authorization="Bearer "+k;return h}
+const thumbOf=u=>u.includes("drive.google.com")?u.replace("w1600","w500"):u.replace(/\.jpg$/,"-t.jpg");
+async function shrink(file,max,q){
+  let src=null;try{src=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){}
+  if(!src)src=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(file)});
+  const w=src.width,h=src.height,sc=Math.min(1,max/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+  const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(src,0,0,cv.width,cv.height);
+  return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("변환 실패")),"image/jpeg",q));
+}
+async function sbUpload(club,file){
+  const s=SB(),base=`clubs/${cid({name:club})}/${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const full=await shrink(file,1080,.75),thumb=await shrink(file,360,.7);
+  for(const [p,b] of [[base+".jpg",full],[base+"-t.jpg",thumb]]){const r=await fetch(`${s.u}/storage/v1/object/photos/${p}`,{method:"POST",headers:sbH({"Content-Type":"image/jpeg","x-upsert":"false"}),body:b});if(!r.ok)throw new Error("storage "+r.status)}
+  const r=await fetch(`${s.u}/rest/v1/photos`,{method:"POST",headers:sbH({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify({club,path:base+".jpg"})});
+  if(!r.ok)throw new Error("row "+r.status);
+}
+function dayCount(add){const k="gasc-up-"+new Date().toDateString();let n=0;try{n=+localStorage.getItem(k)||0;if(add){n+=add;localStorage.setItem(k,n)}}catch(e){}return n}
+$("#dbody").addEventListener("change",async e=>{
+  const inp=e.target.closest("#upfile");if(!inp||CUR<0)return;const c=CLUBS[CUR],msg=$("#upmsg");
+  let files=[...inp.files].filter(f=>f.type.startsWith("image/")||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)).slice(0,5);inp.value="";
+  if(!files.length)return;if(dayCount(0)+files.length>20){msg.textContent="오늘은 이 휴대폰에서 사진을 충분히 올렸어요. 고마워요!";return}
+  const btn=$("#upbtn");btn.classList.add("busy");let ok=0;
+  for(let k=0;k<files.length;k++){msg.textContent=`올리는 중 ${k+1}/${files.length}…`;try{await sbUpload(c.name,files[k]);ok++;dayCount(1)}catch(err){console.log(err)}}
+  btn.classList.remove("busy");
+  if(ok){SFX.ping();msg.textContent=ok===files.length?`${ok}장 올렸어요. 고마워요!`:`${ok}장 올렸어요. ${files.length-ok}장은 올리지 못했어요.`;await loadPhotos(true);if(CLUBS[CUR]===c){const d=$("#dph");if(d){d.innerHTML=photosHtml(c);$("#upmsg").textContent=msg.textContent}}}
+  else msg.textContent="올리지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 해 주세요.";
+});
 function photosHtml(c){
   let up="";
+  if(useSB()){
+    const ps=PHOTOS[norm(c.name)]||[];
+    return(ps.length?`<div class="gal">${ps.map(u=>`<button data-img="${esc(u)}"><img src="${esc(thumbOf(u))}" alt="${esc(c.name)} 사진" loading="lazy"></button>`).join("")}</div>`:`<p class="muted" style="font-size:15px">아직 올라온 사진이 없어요. 첫 사진을 올려 주세요.</p>`)+
+      `<label class="btn fill upbtn" id="upbtn">사진 올리기<input type="file" id="upfile" accept="image/*" multiple></label><p class="upmsg" id="upmsg" role="status"></p><p class="muted upnote">로그인 없이 바로 올라가고 모두에게 보여요. 친구 얼굴이 나오면 꼭 동의를 받아 주세요. 한 번에 5장까지 올릴 수 있어요.</p>`;
+  }
   if(CONFIG.formUrl){const u=CONFIG.formUrl+(CONFIG.formUrl.includes("?")?"&":"?")+"usp=pp_url"+(CONFIG.formEntry?"&"+CONFIG.formEntry+"="+encodeURIComponent(c.name):"");up=`<a class="btn fill" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="${esc(u)}" target="_blank" rel="noopener">사진 올리기</a>`}
   if(!CONFIG.photoCsv)return`<p class="muted" style="font-size:15px">학교 주소에 올리고 사진 폼을 연결하면, 학생들이 찍은 사진이 여기에 모여요.</p>${up}`;
   const ps=PHOTOS[norm(c.name)]||[];
-  return(ps.length?`<div class="gal">${ps.map(u=>`<button data-img="${esc(u)}"><img src="${esc(u.replace("w1600","w500"))}" alt="${esc(c.name)} 사진" loading="lazy"></button>`).join("")}</div>`:`<p class="muted" style="font-size:15px">아직 올라온 사진이 없어요. 첫 사진을 올려 주세요.</p>`)+up;
+  return(ps.length?`<div class="gal">${ps.map(u=>`<button data-img="${esc(u)}"><img src="${esc(thumbOf(u))}" alt="${esc(c.name)} 사진" loading="lazy"></button>`).join("")}</div>`:`<p class="muted" style="font-size:15px">아직 올라온 사진이 없어요. 첫 사진을 올려 주세요.</p>`)+up;
 }
 function openDetail(i){
   const c=CLUBS[i];if(!c)return;CUR=i;const r=room(c);$("#dstar").style.visibility="";$("#fsheet").style.zIndex="";
@@ -605,7 +652,7 @@ function openDetail(i){
   <div class="dsec"><h3>학생들이 찍은 사진</h3><div id="dph">${photosHtml(c)}</div></div>`;
   const ds=$("#dsheet");ds.classList.add("on");ds.scrollTop=0;document.body.style.overflow="hidden";
   const dp=$("#dplan");if(dp)dp.onclick=()=>openPlan(r.key);
-  if(CONFIG.photoCsv&&Date.now()-PHOTO_AT>60000)loadPhotos().then(()=>{if(CUR===i){const d=$("#dph");if(d)d.innerHTML=photosHtml(c)}});
+  if((useSB()||CONFIG.photoCsv)&&Date.now()-PHOTO_AT>(useSB()?20000:60000))loadPhotos().then(()=>{if(CUR===i){const d=$("#dph");if(d)d.innerHTML=photosHtml(c)}});
 }
 function openPlace(k,list){
   CUR=-1;$("#fsheet").style.zIndex="";$("#dtitle").textContent=k;$("#dstar").style.visibility="hidden";
@@ -679,7 +726,12 @@ async function loadSheet(){
     const d=new Date();$("#sync").textContent=`최신 목록 · ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")} 기준`;
   }catch(e){$("#sync").textContent="인터넷 연결이 불안정해 저장된 목록을 보여 주고 있어요."}
 }
-async function loadPhotos(){
+async function loadPhotos(force){
+  if(useSB()){PHOTO_AT=Date.now();const s=SB();
+    try{const r=await fetch(`${s.u}/rest/v1/photos?select=club,path&order=created_at.desc&limit=2500`,{headers:sbH(),cache:"no-store"});if(!r.ok)throw new Error(r.status);
+      const rows=await r.json(),P={};rows.forEach(x=>{if(typeof x.path!=="string"||!x.path.startsWith("clubs/"))return;const k=norm(x.club);(P[k]=P[k]||[]).push(`${s.u}/storage/v1/object/public/photos/${x.path.split("/").map(encodeURIComponent).join("/")}`)});
+      PHOTOS=P;SBOK=true;return}
+    catch(e){if(SBOK===null){SBOK=false;if(CUR>=0){const d=$("#dph");if(d)d.innerHTML=photosHtml(CLUBS[CUR])}}else return}}
   if(!CONFIG.photoCsv)return;PHOTO_AT=Date.now();
   try{const rows=parseCSV(await(await fetch(CONFIG.photoCsv,{cache:"no-store"})).text());const h=rows[0];
     const ci=h.findIndex(x=>x.includes("동아리")),pi=h.findIndex(x=>x.includes("사진")),hi=h.findIndex(x=>x.includes("숨김"));const P={};
